@@ -1352,7 +1352,7 @@ a.info-strong:hover { color: var(--teal-dark); }
 }
 
 /* ==========================================================================
-   Policy pages (Notice of Privacy Practices, Good Faith Estimate)
+   Policy pages (Notice of Privacy Practices)
    ========================================================================== */
 .policy-hero {
   padding-block: clamp(2.4rem, 5vw, 3.8rem) clamp(1.9rem, 4vw, 2.8rem);
@@ -1485,54 +1485,6 @@ a.info-strong:hover { color: var(--teal-dark); }
 .policy-section > .policy-kicker + h2 { border-top: 0; margin-top: 0; padding-top: 0; }
 .policy-kicker:first-child { margin-top: 0; }
 
-.gfe-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: .9rem;
-  margin: 1.35rem 0 1.5rem;
-}
-.gfe-step {
-  padding: 1.05rem 1.1rem 1.15rem;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--teal);
-  border-radius: 4px;
-}
-.gfe-num {
-  display: block;
-  font-family: var(--serif);
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: var(--teal);
-  line-height: 1;
-}
-.gfe-step h3 { font-size: .97rem; margin: .5rem 0 .4rem; }
-.gfe-step p { font-size: .87rem; line-height: 1.58; margin: 0; }
-
-.gfe-callout {
-  display: flex;
-  gap: 1.2rem;
-  align-items: flex-start;
-  margin: 0 0 1.7rem;
-  padding: 1.2rem 1.35rem;
-  background: var(--ink);
-  border-radius: 6px;
-  color: rgba(232, 240, 237, .88);
-}
-.gfe-amount {
-  font-family: var(--serif);
-  font-size: 1.85rem;
-  font-weight: 600;
-  line-height: 1;
-  color: #fff !important;
-  margin: 0 !important;
-  white-space: nowrap;
-}
-.gfe-callout p { margin: 0; font-size: .92rem; line-height: 1.6; }
-.gfe-callout strong { color: #fff; }
-.gfe-callout a { color: var(--teal-light); }
-.gfe-callout a:hover { color: #fff; }
-
 .policy-contact {
   margin-top: .9rem;
   padding: 1.15rem 1.35rem 1.05rem;
@@ -1593,14 +1545,11 @@ a.info-strong:hover { color: var(--teal-dark); }
     border-radius: 999px;
   }
   .policy-toc a:hover { border-color: var(--teal); color: var(--teal-dark); text-decoration: none; }
-  .gfe-steps { grid-template-columns: 1fr; }
-  .gfe-callout { flex-direction: column; gap: .55rem; }
   .policy-body { max-width: none; }
 }
 
 @media (max-width: 520px) {
   .policy-meta { gap: .8rem 1.5rem; }
-  .gfe-amount { font-size: 1.6rem; }
 }
 
 @media print {
@@ -1619,10 +1568,7 @@ a.info-strong:hover { color: var(--teal-dark); }
   .policy-list li { margin-bottom: .5rem; }
   .policy-body h3 { break-after: avoid; page-break-after: avoid; }
   .policy-section { break-inside: auto; }
-  .notice-box, .policy-contact, .gfe-callout, .gfe-step { break-inside: avoid; }
+  .notice-box, .policy-contact { break-inside: avoid; }
   .notice-box { background: #fff; border: 1px solid #999; border-left: 3px solid #000; }
-  .gfe-callout { background: #fff !important; color: #000; border: 1px solid #999; }
-  .gfe-callout strong, .gfe-amount { color: #000 !important; }
-  .gfe-step { border: 1px solid #bbb; }
   .policy-contact { background: #fff; border: 1px solid #bbb; }
 }
