@@ -540,37 +540,51 @@ img,svg{max-width:100%}
     F.at("hair", P(h.x - 2.4*dir, h.y - 3.4));
   }
 
+  /* Common head: skin disc + hair cap + small bun at the back ---------- */
+  function headShape(F, c, r, dir){
+    F.at("head", c);
+    F.m.head.setAttribute("r", r);
+    var d = "M"+(c.x-r*0.99)+" "+(c.y)+
+            " A"+r+" "+r+" 0 0 1 "+(c.x+r*0.99)+" "+(c.y)+
+            " Q"+(c.x+r*0.55)+" "+(c.y-r*0.92)+" "+c.x+" "+(c.y-r*0.96)+
+            " Q"+(c.x-r*0.55)+" "+(c.y-r*0.92)+" "+(c.x-r*0.99)+" "+(c.y)+" Z";
+    F.d("hair", d);
+    F.m.bun.setAttribute("r", r*0.42);
+    F.at("bun", P(c.x - dir*r*0.95, c.y - r*0.18));
+  }
+
   /* --- 1. Chin tuck (seated, side view) ------------------------------- */
   function sceneChinTuck(F){
     mat(F,172);
-    F.rect("chairBack",84,94,8,80,"#e6e0d2",4);
-    F.rect("chairSeat",84,148,74,8,"#e6e0d2",4);
-    F.rect("chairLegA",88,156,6,18,"#e6e0d2",3);
-    F.rect("chairLegB",150,156,6,18,"#e6e0d2",3);
-    F.line("thigh",PANT,17); F.line("shin",PANT_F,13); F.line("foot",PANT_F,9);
-    F.path("torso",TOPC,33,1);
-    F.line("neck",SKIN,13);
-    F.line("armFar",SKIN_F,10,.55);
-    F.line("armU",SKIN,10.5); F.line("armF",SKIN,9.5);
-    F.circle("hair",0,0,14.6,HAIR);
-    F.circle("head",0,0,13,SKIN);
-    F.circle("ghost",0,0,13.4,"none",{stroke:"#12736a","stroke-width":1.3,
-      "stroke-dasharray":"3.5 4.5",opacity:.42});
-    arrow(F,"arr",156,58,130,58,"#12736a",2.2);
+    F.rect("chairBack",80,96,8,76,"#dad3c2",4);
+    F.rect("chairSeat",80,148,72,8,"#dad3c2",4);
+    F.rect("chairLegA",84,156,6,17,"#dad3c2",3);
+    F.rect("chairLegB",144,156,6,17,"#dad3c2",3);
+    F.line("thigh",PANT,16); F.line("shin",PANT_F,12); F.line("foot",PANT_F,8.5);
+    F.path("torso",TOPC,30,1);
+    F.line("neck",SKIN,12);
+    F.line("armFar",SKIN_F,9.5,.55);
+    F.line("armU",SKIN,10); F.line("armF",SKIN,9);
+    F.circle("head",0,0,10.5,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.4,HAIR);
+    F.circle("ghost",0,0,11,"none",{stroke:"#12736a","stroke-width":1.2,
+      "stroke-dasharray":"3 4",opacity:.45});
+    arrow(F,"arr",152,62,128,62,"#12736a",2.1);
 
     return function(p){
-      var hip=P(98,148), knee=P(146,146), ankle=P(150,170), toe=P(166,170);
+      var hip=P(98,150), knee=P(144,148), ankle=P(150,171), toe=P(165,171);
       F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
-      var sh=P(108,105);
-      F.d("torso","M"+hip.x+" "+hip.y+" Q103 126 "+sh.x+" "+sh.y);
-      var head=P(lerp(121,109,p), 82);
-      F.ln("neck",P(110,101),P(head.x-1,head.y+9));
-      putHead(F, head, 1);
-      F.ln("armU",P(110,110),P(100,128));
-      F.ln("armF",P(100,128),P(112,145));
-      F.ln("armFar",P(105,111),P(96,130));
-      F.at("ghost",P(121,82));
-      F.op("arr", .2+.6*p);
+      var sh=P(106,108);
+      F.d("torso","M"+hip.x+" "+hip.y+" Q100 128 "+sh.x+" "+sh.y);
+      var head=P(lerp(118,106,p), 84);
+      F.ln("neck",P(106,110),P(head.x,head.y+3));
+      headShape(F, head, 10.5, 1);
+      F.ln("armU",P(108,112),P(97,127));
+      F.ln("armF",P(97,127),P(108,143));
+      F.ln("armFar",P(104,113),P(94,129));
+      F.at("ghost",P(118,84));
+      F.op("arr", .2+.62*p);
     };
   }
 
@@ -578,293 +592,306 @@ img,svg{max-width:100%}
   function sceneCervIso(F){
     F.rect("wall",16,14,268,158,"#f3f7f3",14);
     mat(F,172);
-    F.line("neck",SKIN,13);
-    F.path("torso",TOPC,40,1);
-    F.line("armL",SKIN,10.5);
-    F.line("armR2",SKIN,10.5); F.line("armR",SKIN,9.5);
-    F.circle("hair",0,0,15.4,HAIR);
-    F.circle("head",0,0,14,SKIN);
-    arrow(F,"aU",150,44,150,58,"#12736a",2.2);
-    arrow(F,"aD",150,112,150,100,"#12736a",2.2);
-    arrow(F,"aL",112,80,126,80,"#12736a",2.2);
-    arrow(F,"aR",188,80,174,80,"#12736a",2.2);
+    F.line("neck",SKIN,12);
+    F.path("chest",TOPC,0,1,TOPC);
+    F.line("armL",SKIN,10); F.line("armL2",SKIN,9);
+    F.line("armR2",SKIN,10); F.line("armR",SKIN,9);
+    F.circle("head",0,0,11,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.6,HAIR);
+    arrow(F,"aU",150,50,150,62,"#12736a",2.1);
+    arrow(F,"aD",150,116,150,104,"#12736a",2.1);
+    arrow(F,"aL",116,84,128,84,"#12736a",2.1);
+    arrow(F,"aR",184,84,172,84,"#12736a",2.1);
 
     return function(p){
-      F.d("torso","M150 106 L150 154");
-      F.ln("neck",P(150,92),P(150,108));
-      F.ln("armL",P(130,110),P(122,142));
-      F.at("head",P(150,80)); F.at("hair",P(147.6,76.6));
-      var press = 2.2*Math.sin(p*Math.PI);
-      F.ln("armR2",P(170,110),P(196,94));
-      F.ln("armR",P(196,94),P(165-press,78));
-      F.op("aU", .55); F.op("aD", .55); F.op("aL", .55); F.op("aR", .55);
+      F.d("chest","M129 108 Q150 102 171 108 L167 150 Q150 154 133 150 Z");
+      F.ln("neck",P(150,94),P(150,110));
+      headShape(F, P(150,82), 11, 1);
+      F.ln("armL2",P(132,111),P(124,134)); F.ln("armL",P(124,134),P(120,152));
+      var press = 2.4*Math.sin(p*Math.PI);
+      F.ln("armR2",P(168,111),P(192,96));
+      F.ln("armR",P(192,96),P(163-press,80));
+      F.op("aU",.5); F.op("aD",.5); F.op("aL",.5); F.op("aR",.5);
     };
   }
 
   /* --- 3. Shoulder blade squeeze (back view, seated) ------------------ */
-  var SCAP_D = "M0 -15 Q10 -17 13 -1 Q13 12 2 14 Q-10 10 -11 0 Q-11 -13 0 -15 Z";
+  var SCAP_D = "M0 -13 Q9 -15 12 -1 Q12 11 2 13 Q-9 9 -10 0 Q-10 -12 0 -13 Z";
   function sceneScap(F){
     mat(F,172);
-    F.path("torso",TOPC,48,1);
+    F.path("back",TOPC,0,1,TOPC);
     F.line("neck",SKIN,12);
-    F.circle("hair",0,0,15.6,HAIR);
-    F.line("armL",SKIN,10.5); F.line("armR",SKIN,10.5);
-    F.path("scapL","rgba(9,70,66,.28)",0,1,"rgba(9,70,66,.20)");
-    F.path("scapR","rgba(9,70,66,.28)",0,1,"rgba(9,70,66,.20)");
+    F.circle("head",0,0,11,HAIR);
+    F.circle("bun",0,0,4.8,HAIR);
+    F.line("armL",SKIN,10); F.line("armL2",SKIN,9);
+    F.line("armR",SKIN,10); F.line("armR2",SKIN,9);
+    F.path("scapL","rgba(7,58,55,.30)",0,1,"rgba(7,58,55,.22)");
+    F.path("scapR","rgba(7,58,55,.30)",0,1,"rgba(7,58,55,.22)");
     F.m.scapL.setAttribute("d",SCAP_D);
     F.m.scapR.setAttribute("d",SCAP_D);
-    F.line("spine","rgba(255,255,255,.42)",2);
-    arrow(F,"aL",96,116,118,116,"#12736a",2.2);
-    arrow(F,"aR",204,116,182,116,"#12736a",2.2);
+    F.line("spine","rgba(255,255,255,.45)",1.8);
+    arrow(F,"aL",100,118,120,118,"#12736a",2.1);
+    arrow(F,"aR",200,118,180,118,"#12736a",2.1);
 
     return function(p){
-      F.d("torso","M150 104 L150 156");
-      F.ln("neck",P(150,88),P(150,106));
-      F.at("head",P(150,78)); F.at("hair",P(147.6,74.4));
-      F.ln("armL",P(lerp(126,130,p),110),P(lerp(116,118,p),142));
-      F.ln("armR",P(lerp(174,170,p),110),P(lerp(184,182,p),142));
-      F.tr("scapL", lerp(137,144,p), lerp(130,133,p));
-      F.tr("scapR", lerp(163,156,p), lerp(130,133,p));
-      F.ln("spine",P(150,106),P(150,154));
-      F.op("aL", .28+.55*p); F.op("aR", .28+.55*p);
+      F.d("back","M125 104 Q150 98 175 104 L171 152 Q150 156 129 152 Z");
+      F.ln("neck",P(150,92),P(150,106));
+      F.at("head",P(150,80)); F.at("bun",P(150,77.3));
+      F.ln("armL",P(lerp(128,131,p),110),P(lerp(120,122,p),138));
+      F.ln("armL2",P(lerp(120,122,p),138),P(lerp(118,119,p),156));
+      F.ln("armR",P(lerp(172,169,p),110),P(lerp(180,178,p),138));
+      F.ln("armR2",P(lerp(180,178,p),138),P(lerp(182,181,p),156));
+      F.tr("scapL", lerp(140,146,p), lerp(132,135,p));
+      F.tr("scapR", lerp(160,154,p), lerp(132,135,p));
+      F.ln("spine",P(150,108),P(150,150));
+      F.op("aL", .25+.55*p); F.op("aR", .25+.55*p);
     };
   }
 
   /* --- 4. Pelvic tilt (supine, knees bent) ---------------------------- */
   function scenePelvic(F){
     mat(F,172);
-    F.path("torso",TOPC,33,1);
-    F.line("arm",SKIN,10);
-    F.line("thighFar",PANT_F,14,.6); F.line("shinFar",PANT_F,11,.6);
-    F.line("thigh",PANT,16); F.line("shin",PANT_F,12.5); F.line("foot",PANT_F,9);
-    F.circle("hair",0,0,14.6,HAIR); F.circle("head",0,0,12.6,SKIN);
-    arrow(F,"a",112,124,112,140,"#12736a",2.2);
+    F.path("torso",TOPC,30,1);
+    F.line("arm",SKIN,9.5);
+    F.line("thighFar",PANT_F,13,.55); F.line("shinFar",PANT_F,10.5,.55);
+    F.line("thigh",PANT,15); F.line("shin",PANT_F,12); F.line("foot",PANT_F,8.5);
+    F.circle("head",0,0,10.2,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.2,HAIR);
+    arrow(F,"a",114,120,114,136,"#12736a",2.1);
 
     return function(p){
-      var head=P(44,154), sh=P(70,157), hip=P(146,159);
-      var knee=P(182,120), ankle=P(184,168), toe=P(198,169);
-      F.ln("thighFar",P(hip.x-3,hip.y+2),P(knee.x-4,knee.y+2));
-      F.ln("shinFar",P(knee.x-4,knee.y+2),P(ankle.x-4,ankle.y));
+      var head=P(46,156), sh=P(66,158), hip=P(142,160);
+      var knee=P(178,122), ankle=P(182,168), toe=P(196,169);
+      F.ln("thighFar",P(hip.x-3,hip.y+2),P(knee.x-4,knee.y+1));
+      F.ln("shinFar",P(knee.x-4,knee.y+1),P(ankle.x-4,ankle.y));
       F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
-      var ctlY = lerp(143,161,p);
-      F.d("torso","M"+sh.x+" "+sh.y+" Q110 "+ctlY+" "+hip.x+" "+hip.y);
-      F.ln("arm",P(64,152),P(92,166));
-      putHead(F, head, 1);
-      F.op("a", .25+.6*p);
+      var ctlY = lerp(147,162,p);
+      F.d("torso","M"+sh.x+" "+sh.y+" Q104 "+ctlY+" "+hip.x+" "+hip.y);
+      F.ln("arm",P(62,153),P(88,166));
+      headShape(F, head, 10.2, 1);
+      F.op("a", .22+.6*p);
     };
   }
 
   /* --- 5. Cat–Cow (quadruped, facing left) --------------------------- */
   function sceneCatCow(F){
     mat(F,172);
-    F.line("armFar",SKIN_F,10,.5); F.line("legFar",PANT_F,13,.5);
-    F.path("torso",TOPC,33,1);
-    F.line("arm",SKIN,10.5); F.line("leg",PANT,15); F.line("shin",PANT_F,12.5); F.line("foot",PANT_F,8);
-    F.line("neck",SKIN,12);
-    F.circle("hair",0,0,14,HAIR); F.circle("head",0,0,12.4,SKIN);
-    arrow(F,"aUp",152,80,152,62,"#12736a",2);
-    arrow(F,"aDn",152,80,152,98,"#12736a",2);
+    F.line("armFar",SKIN_F,9.5,.5); F.line("legFar",PANT_F,12,.5);
+    F.path("torso",TOPC,30,1);
+    F.line("arm",SKIN,10); F.line("leg",PANT,14); F.line("shin",PANT_F,11.5); F.line("foot",PANT_F,7.5);
+    F.line("neck",SKIN,11);
+    F.circle("head",0,0,10,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.2,HAIR);
+    arrow(F,"aUp",150,84,150,66,"#12736a",1.9);
+    arrow(F,"aDn",150,84,150,102,"#12736a",1.9);
 
     return function(p){
-      var sh=P(96,116), hip=P(180,118);
-      F.ln("arm",sh,P(86,168)); F.ln("foot",P(86,168),P(96,170));
-      F.ln("armFar",P(104,116),P(96,166));
-      F.ln("leg",hip,P(192,168)); F.ln("shin",P(192,168),P(202,170));
-      F.ln("legFar",P(172,118),P(184,166));
-      var bulge = lerp(16, -24, p);
+      var sh=P(100,118), hip=P(176,120);
+      F.ln("arm",sh,P(90,168)); F.ln("foot",P(90,168),P(100,170));
+      F.ln("armFar",P(108,118),P(100,166));
+      F.ln("leg",hip,P(188,168)); F.ln("shin",P(188,168),P(198,170));
+      F.ln("legFar",P(168,120),P(180,166));
+      var bulge = lerp(14, -22, p);
       var ctl = P((sh.x+hip.x)/2, (sh.y+hip.y)/2 + bulge);
       F.d("torso","M"+hip.x+" "+hip.y+" Q"+ctl.x+" "+ctl.y+" "+sh.x+" "+sh.y);
-      var neckTop=P(sh.x-11, sh.y-11+(p*3));
-      F.ln("neck",P(sh.x-2,sh.y-2),neckTop);
-      var head = P(neckTop.x-9, neckTop.y-3 + (p*9));
-      putHead(F, head, -1);
-      F.op("aUp", .12+.7*p); F.op("aDn", .82-.7*p);
+      var neckTop=P(sh.x-9, sh.y-9+(p*2));
+      F.ln("neck",P(sh.x-3,sh.y-3),neckTop);
+      var head = P(neckTop.x-7, neckTop.y-2 + (p*8));
+      headShape(F, head, 10, -1);
+      F.op("aUp", .12+.7*p); F.op("aDn", .8-.7*p);
     };
   }
 
   /* --- 6. Bird–Dog (quadruped, facing left) -------------------------- */
   function sceneBirdDog(F){
     mat(F,172);
-    F.line("armFar",SKIN_F,10,.45); F.line("legFar",PANT_F,13,.45);
-    F.line("arm",SKIN,10.5); F.line("arm2",SKIN,10);
-    F.line("leg",PANT,15); F.line("shin",PANT_F,12.5); F.line("foot",PANT_F,8);
-    F.path("torso",TOPC,33,1);
-    F.line("neck",SKIN,12);
-    F.circle("hair",0,0,14,HAIR); F.circle("head",0,0,12.4,SKIN);
-    F.line("cue","#12736a",1.5,.4);
+    F.line("armFar",SKIN_F,9.5,.42); F.line("legFar",PANT_F,12,.42);
+    F.line("arm",SKIN,10); F.line("arm2",SKIN,9);
+    F.line("leg",PANT,14); F.line("shin",PANT_F,11.5); F.line("foot",PANT_F,7.5);
+    F.path("torso",TOPC,30,1);
+    F.line("neck",SKIN,11);
+    F.circle("head",0,0,10,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.2,HAIR);
+    F.line("cue","#12736a",1.4,.4);
 
     return function(p){
-      var sh=P(100,116), hip=P(178,118);
-      /* far support limbs */
-      F.ln("armFar",P(108,116),P(100,166));
-      F.ln("legFar",P(170,118),P(180,166));
-      /* near limb: arm reaches forward */
-      var elb=P(lerp(92,70,p), lerp(142,110,p));
-      var hand=P(lerp(88,36,p), lerp(168,108,p));
+      var sh=P(104,118), hip=P(174,120);
+      F.ln("armFar",P(112,118),P(104,166));
+      F.ln("legFar",P(166,120),P(176,166));
+      var elb=P(lerp(96,74,p), lerp(142,114,p));
+      var hand=P(lerp(92,42,p), lerp(166,110,p));
       F.ln("arm",sh,elb); F.ln("arm2",elb,hand);
-      /* near limb: leg extends back */
-      var knee=P(lerp(186,206,p), lerp(142,116,p));
-      var ankle=P(lerp(190,252,p), lerp(168,112,p));
-      F.ln("leg",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,P(ankle.x+10,ankle.y-4));
+      var knee=P(lerp(182,202,p), lerp(144,118,p));
+      var ankle=P(lerp(186,246,p), lerp(166,114,p));
+      F.ln("leg",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,P(ankle.x+9,ankle.y-4));
       F.d("torso","M"+hip.x+" "+hip.y+" Q"+((sh.x+hip.x)/2)+" "+(sh.y-1)+" "+sh.x+" "+sh.y);
-      var neckTop=P(sh.x-10,sh.y-9);
-      F.ln("neck",P(sh.x-2,sh.y-2),neckTop);
-      putHead(F, P(neckTop.x-9, neckTop.y-2), -1);
-      F.d("cue","M"+(sh.x+2)+" "+(sh.y-17)+" L"+(hip.x-2)+" "+(hip.y-17));
-      F.op("cue", .45*(1-p*.75));
+      var neckTop=P(sh.x-8,sh.y-8);
+      F.ln("neck",P(sh.x-3,sh.y-3),neckTop);
+      headShape(F, P(neckTop.x-7, neckTop.y-1), 10, -1);
+      F.d("cue","M"+(sh.x+3)+" "+(sh.y-16)+" L"+(hip.x-3)+" "+(hip.y-16));
+      F.op("cue", .42*(1-p*.8));
     };
   }
 
   /* --- 7. Glute bridge (supine) -------------------------------------- */
   function sceneBridge(F){
     mat(F,172);
-    F.path("torso",TOPC,33,1);
-    F.line("arm",SKIN,10);
-    F.line("thighFar",PANT_F,14,.6); F.line("shinFar",PANT_F,11,.6);
-    F.line("thigh",PANT,16); F.line("shin",PANT_F,12.5); F.line("foot",PANT_F,9);
-    F.circle("hair",0,0,14.6,HAIR); F.circle("head",0,0,12.6,SKIN);
-    arrow(F,"a",146,96,146,114,"#12736a",2.2);
+    F.path("torso",TOPC,30,1);
+    F.line("arm",SKIN,9.5);
+    F.line("thighFar",PANT_F,13,.55); F.line("shinFar",PANT_F,10.5,.55);
+    F.line("thigh",PANT,15); F.line("shin",PANT_F,12); F.line("foot",PANT_F,8.5);
+    F.circle("head",0,0,10.2,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.2,HAIR);
+    arrow(F,"a",144,92,144,110,"#12736a",2.1);
 
     return function(p){
-      var head=P(44,154), sh=P(70,158);
-      var hip=P(146, lerp(159,124,p));
-      var knee=P(lerp(182,193,p), lerp(128,127,p));
-      var ankle=P(196,168), toe=P(210,169);
-      F.ln("thighFar",P(hip.x-3,hip.y+2),P(knee.x-4,knee.y+2));
-      F.ln("shinFar",P(knee.x-4,knee.y+2),P(ankle.x-4,ankle.y));
+      var head=P(46,156), sh=P(68,158);
+      var hip=P(142, lerp(160,124,p));
+      var knee=P(lerp(178,190,p), lerp(126,125,p));
+      var ankle=P(190,168), toe=P(204,169);
+      F.ln("thighFar",P(hip.x-3,hip.y+2),P(knee.x-4,knee.y+1));
+      F.ln("shinFar",P(knee.x-4,knee.y+1),P(ankle.x-4,ankle.y));
       F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
-      F.d("torso","M"+hip.x+" "+hip.y+" Q"+lerp(108,108,p)+" "+lerp(146,145,p)+" "+sh.x+" "+sh.y);
-      F.ln("arm",P(64,152),P(92,166));
-      putHead(F, head, 1);
-      F.op("a", .22+.65*p);
+      F.d("torso","M"+hip.x+" "+hip.y+" Q106 "+lerp(148,145,p)+" "+sh.x+" "+sh.y);
+      F.ln("arm",P(62,153),P(88,166));
+      headShape(F, head, 10.2, 1);
+      F.op("a", .2+.62*p);
     };
   }
 
   /* --- 8. Wall angel (front view, standing) --------------------------- */
   function sceneWallAngel(F){
     F.rect("wall",16,12,268,160,"#f2f7f2",14);
-    F.line("seam1","#e7efe8",1.4); F.line("seam2","#e7efe8",1.4);
-    F.m.seam1.setAttribute("x1",104); F.m.seam1.setAttribute("y1",12);
-    F.m.seam1.setAttribute("x2",104); F.m.seam1.setAttribute("y2",172);
-    F.m.seam2.setAttribute("x1",196); F.m.seam2.setAttribute("y1",12);
-    F.m.seam2.setAttribute("x2",196); F.m.seam2.setAttribute("y2",172);
+    F.line("seam1","#e6eee7",1.3); F.line("seam2","#e6eee7",1.3);
+    F.m.seam1.setAttribute("x1",106); F.m.seam1.setAttribute("y1",12);
+    F.m.seam1.setAttribute("x2",106); F.m.seam1.setAttribute("y2",172);
+    F.m.seam2.setAttribute("x1",194); F.m.seam2.setAttribute("y1",12);
+    F.m.seam2.setAttribute("x2",194); F.m.seam2.setAttribute("y2",172);
     mat(F,172);
-    F.path("torso",TOPC,42,1);
-    F.line("neck",SKIN,12);
-    F.circle("hair",0,0,15.6,HAIR); F.circle("head",0,0,13.6,SKIN);
-    F.line("legL",PANT,15); F.line("legR",PANT,15);
-    F.line("legL2",PANT_F,13); F.line("legR2",PANT_F,13);
-    F.line("armU1",SKIN,10); F.line("armU2",SKIN,10);
-    F.line("armF1",SKIN,9); F.line("armF2",SKIN,9);
-    arrow(F,"aUp",112,58,112,40,"#12736a",2.2);
-    arrow(F,"aUp2",188,58,188,40,"#12736a",2.2);
+    F.path("chest",TOPC,0,1,TOPC);
+    F.line("neck",SKIN,11);
+    F.circle("head",0,0,11,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.4,HAIR);
+    F.line("legL",PANT,14); F.line("legR",PANT,14);
+    F.line("shinL",PANT_F,11.5); F.line("shinR",PANT_F,11.5);
+    F.line("armU1",SKIN,9.5); F.line("armU2",SKIN,9.5);
+    F.line("armF1",SKIN,8.5); F.line("armF2",SKIN,8.5);
+    arrow(F,"aUp",116,62,116,44,"#12736a",2.1);
+    arrow(F,"aUp2",184,62,184,44,"#12736a",2.1);
 
     return function(p){
-      F.d("torso","M150 108 L150 150");
-      F.ln("neck",P(150,92),P(150,110));
-      F.at("head",P(150,82)); F.at("hair",P(147.6,78.6));
-      F.ln("legL",P(142,148),P(140,170));
-      F.ln("legR",P(158,148),P(160,170));
-      F.ln("legL2",P(140,170),P(134,172));
-      F.ln("legR2",P(160,170),P(166,172));
-      var ex=lerp(104,112,p), ey=lerp(104,78,p);
-      var wx=lerp(104,124,p), wy=lerp(74,50,p);
-      F.ln("armU1",P(128,110),P(ex,ey)); F.ln("armF1",P(ex,ey),P(wx,wy));
-      F.ln("armU2",P(172,110),P(300-ex,ey)); F.ln("armF2",P(300-ex,ey),P(300-wx,wy));
-      F.op("aUp", .18+.6*p); F.op("aUp2", .18+.6*p);
+      F.d("chest","M129 110 Q150 104 171 110 L167 148 Q150 152 133 148 Z");
+      F.ln("neck",P(150,96),P(150,112));
+      headShape(F, P(150,86), 11, 1);
+      F.ln("legL",P(142,146),P(140,168)); F.ln("legR",P(158,146),P(160,168));
+      F.ln("shinL",P(140,168),P(132,171)); F.ln("shinR",P(160,168),P(168,171));
+      var ex=lerp(106,114,p), ey=lerp(106,80,p);
+      var wx=lerp(106,126,p), wy=lerp(78,54,p);
+      F.ln("armU1",P(130,112),P(ex,ey)); F.ln("armF1",P(ex,ey),P(wx,wy));
+      F.ln("armU2",P(170,112),P(300-ex,ey)); F.ln("armF2",P(300-ex,ey),P(300-wx,wy));
+      F.op("aUp", .16+.58*p); F.op("aUp2", .16+.58*p);
     };
   }
 
   /* --- 9. Resistance band row (seated, side view) -------------------- */
   function sceneBandRow(F){
     mat(F,172);
-    F.rect("chairBack",84,94,8,78,"#e6e0d2",4);
-    F.rect("chairSeat",84,148,74,8,"#e6e0d2",4);
-    F.rect("chairLegA",88,156,6,18,"#e6e0d2",3);
-    F.rect("chairLegB",150,156,6,18,"#e6e0d2",3);
-    F.line("thigh",PANT,17); F.line("shin",PANT_F,13); F.line("foot",PANT_F,9);
-    F.line("band",BANDC,3.6,.95);
-    F.path("torso",TOPC,33,1);
-    F.line("neck",SKIN,13);
-    F.line("armFar",SKIN_F,10,.5);
-    F.line("armU",SKIN,10.5); F.line("armF",SKIN,9.5);
-    F.circle("hair",0,0,14.6,HAIR); F.circle("head",0,0,13,SKIN);
-    arrow(F,"a",188,88,152,98,"#12736a",2.2);
+    F.rect("chairBack",80,96,8,74,"#dad3c2",4);
+    F.rect("chairSeat",80,148,72,8,"#dad3c2",4);
+    F.rect("chairLegA",84,156,6,17,"#dad3c2",3);
+    F.rect("chairLegB",144,156,6,17,"#dad3c2",3);
+    F.line("thigh",PANT,16); F.line("shin",PANT_F,12); F.line("foot",PANT_F,8.5);
+    F.line("band",BANDC,3.4,.95);
+    F.path("torso",TOPC,30,1);
+    F.line("neck",SKIN,12);
+    F.line("armFar",SKIN_F,9.5,.5);
+    F.line("armU",SKIN,10); F.line("armF",SKIN,9);
+    F.circle("head",0,0,10.5,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.4,HAIR);
+    arrow(F,"a",184,90,150,100,"#12736a",2.1);
 
     return function(p){
-      var hip=P(106,148), knee=P(154,144), ankle=P(160,170), toe=P(176,170);
+      var hip=P(104,150), knee=P(146,146), ankle=P(154,170), toe=P(170,171);
       F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
-      var sh=P(116,105);
-      F.d("torso","M"+hip.x+" "+hip.y+" Q111 126 "+sh.x+" "+sh.y);
-      var head=P(126,80);
-      F.ln("neck",P(118,101),P(head.x-1,head.y+9));
-      putHead(F, head, 1);
-      var elb=P(lerp(146,100,p), lerp(112,124,p));
-      var hand=P(lerp(172,124,p), lerp(108,116,p));
-      F.ln("armU",P(118,110),elb); F.ln("armF",elb,hand);
-      F.ln("armFar",P(112,111),P(lerp(140,102,p),lerp(116,127,p)));
-      var anchor=P(166,168);
+      var sh=P(112,108);
+      F.d("torso","M"+hip.x+" "+hip.y+" Q106 128 "+sh.x+" "+sh.y);
+      var head=P(124,84);
+      F.ln("neck",P(112,110),P(head.x,head.y+3));
+      headShape(F, head, 10.5, 1);
+      var elb=P(lerp(142,98,p), lerp(112,124,p));
+      var hand=P(lerp(166,120,p), lerp(108,116,p));
+      F.ln("armU",P(114,112),elb); F.ln("armF",elb,hand);
+      F.ln("armFar",P(108,113),P(lerp(136,100,p),lerp(116,127,p)));
+      var anchor=P(160,168);
       var len = Math.hypot(hand.x-anchor.x, hand.y-anchor.y);
       var sag = Math.max(0,(len-52))*0.5;
-      F.d("band","M"+hand.x+" "+hand.y+" Q"+((hand.x+anchor.x)/2-6)+" "+((hand.y+anchor.y)/2+sag)+" "+anchor.x+" "+anchor.y);
-      F.op("a", .12+.55*p);
+      F.d("band","M"+hand.x+" "+hand.y+" Q"+((hand.x+anchor.x)/2-7)+" "+((hand.y+anchor.y)/2+sag)+" "+anchor.x+" "+anchor.y);
+      F.op("a", .1+.5*p);
     };
   }
 
   /* --- 10. Prone press-up (prone, side view) ------------------------- */
   function scenePressUp(F){
     mat(F,172);
-    F.line("legFar",PANT_F,13,.55);
-    F.line("thigh",PANT,17); F.line("shin",PANT_F,13); F.line("foot",PANT_F,9);
-    F.path("torso",TOPC,33,1);
-    F.line("neck",SKIN,13);
-    F.line("armU",SKIN,10.5); F.line("armF",SKIN,9.5);
-    F.circle("hair",0,0,14.6,HAIR); F.circle("head",0,0,13,SKIN);
-    arrow(F,"aHip",162,146,162,162,"#12736a",2.2);
+    F.line("legFar",PANT_F,12,.5);
+    F.line("thigh",PANT,16); F.line("shin",PANT_F,12); F.line("foot",PANT_F,8.5);
+    F.path("torso",TOPC,30,1);
+    F.line("neck",SKIN,12);
+    F.line("armU",SKIN,10); F.line("armF",SKIN,9);
+    F.circle("head",0,0,10.4,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.3,HAIR);
+    arrow(F,"aHip",160,144,160,160,"#12736a",2.1);
 
     return function(p){
-      var hip=P(162,164);
-      F.ln("legFar",P(162,163),P(200,167));
-      F.ln("thigh",hip,P(204,169)); F.ln("shin",P(204,169),P(242,170)); F.ln("foot",P(242,170),P(254,168));
-      var sh=P(lerp(96,116,p), lerp(160,126,p));
-      F.d("torso","M"+hip.x+" "+hip.y+" Q"+lerp(130,126,p)+" "+lerp(163,150,p)+" "+sh.x+" "+sh.y);
-      var head=P(lerp(68,92,p), lerp(152,104,p));
-      F.ln("neck",P(sh.x-3,sh.y),P(head.x+5,head.y+9));
-      putHead(F, head, -1);
-      var elb=P(lerp(76,122,p), lerp(144,148,p));
-      var hand=P(lerp(90,96,p), lerp(168,170,p));
+      var hip=P(158,164);
+      F.ln("legFar",P(158,163),P(196,167));
+      F.ln("thigh",hip,P(198,169)); F.ln("shin",P(198,169),P(236,170)); F.ln("foot",P(236,170),P(248,168));
+      var sh=P(lerp(96,114,p), lerp(162,128,p));
+      F.d("torso","M"+hip.x+" "+hip.y+" Q"+lerp(128,124,p)+" "+lerp(165,152,p)+" "+sh.x+" "+sh.y);
+      var head=P(lerp(72,96,p), lerp(156,106,p));
+      F.ln("neck",P(sh.x-3,sh.y),P(head.x+3,head.y+7));
+      headShape(F, head, 10.4, -1);
+      var elb=P(lerp(76,124,p), lerp(146,148,p));
+      var hand=P(lerp(88,94,p), lerp(168,170,p));
       F.ln("armU",sh,elb); F.ln("armF",elb,hand);
-      F.op("aHip", .18+.6*p);
+      F.op("aHip", .16+.58*p);
     };
   }
 
   /* --- 11. Dead bug (supine, side view) ------------------------------ */
   function sceneDeadBug(F){
     mat(F,172);
-    F.path("torso",TOPC,33,1);
-    F.line("armUp",SKIN,10); F.line("armLow",SKIN,10);
-    F.line("legFar",PANT_F,13,.55); F.line("shinFar",PANT_F,10.5,.55);
-    F.line("thigh",PANT,16); F.line("shin",PANT_F,12.5); F.line("foot",PANT_F,9);
-    F.circle("hair",0,0,14.6,HAIR); F.circle("head",0,0,12.6,SKIN);
-    F.line("flat","#12736a",1.5,.4);
+    F.path("torso",TOPC,30,1);
+    F.line("armUp",SKIN,9.5); F.line("armLow",SKIN,9);
+    F.line("legFar",PANT_F,12,.5); F.line("shinFar",PANT_F,10,.5);
+    F.line("thigh",PANT,15); F.line("shin",PANT_F,12); F.line("foot",PANT_F,8.5);
+    F.circle("head",0,0,10.2,SKIN);
+    F.path("hair",HAIR,0,1,HAIR);
+    F.circle("bun",0,0,4.2,HAIR);
+    F.line("flat","#12736a",1.4,.45);
 
     return function(p){
-      var head=P(42,154), sh=P(68,157), hip=P(144,159);
-      F.d("torso","M"+hip.x+" "+hip.y+" Q106 158 "+sh.x+" "+sh.y);
-      putHead(F, head, 1);
-      /* far leg: tabletop */
-      F.ln("legFar",P(hip.x-3,hip.y+1),P(176,132));
-      F.ln("shinFar",P(176,132),P(206,130));
-      /* near arm: lower toward floor overhead */
-      var elb=P(lerp(66,52,p), lerp(134,150,p));
-      var hand=P(lerp(66,34,p), lerp(112,148,p));
-      F.ln("armUp",P(70,155),elb); F.ln("armLow",elb,hand);
-      /* near leg: extend toward floor */
-      var knee=P(lerp(180,196,p), lerp(132,148,p));
-      var ankle=P(lerp(212,250,p), lerp(130,164,p));
-      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,P(ankle.x+10,ankle.y-3));
-      F.ln("flat",P(74,167),P(140,168));
-      F.op("flat", .18+.45*p);
+      var head=P(42,156), sh=P(64,158), hip=P(140,160);
+      F.d("torso","M"+hip.x+" "+hip.y+" Q102 158 "+sh.x+" "+sh.y);
+      headShape(F, head, 10.2, 1);
+      F.ln("legFar",P(hip.x-3,hip.y+1),P(172,134));
+      F.ln("shinFar",P(172,134),P(202,132));
+      var elb=P(lerp(62,48,p), lerp(136,150,p));
+      var hand=P(lerp(60,30,p), lerp(114,148,p));
+      F.ln("armUp",P(66,156),elb); F.ln("armLow",elb,hand);
+      var knee=P(lerp(176,192,p), lerp(134,148,p));
+      var ankle=P(lerp(208,244,p), lerp(132,164,p));
+      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,P(ankle.x+9,ankle.y-3));
+      F.ln("flat",P(72,167),P(134,168));
+      F.op("flat", .15+.4*p);
     };
   }
 
@@ -881,23 +908,23 @@ img,svg{max-width:100%}
         { id:"chin-tuck", name:"Chin Tuck", sub:"Deep neck flexor", target:"Cervical deep flexors",
           cue:"Lie on your back or sit tall. Slide your chin straight back to make a gentle “double chin” — eyes stay level and your neck stays long. No tipping the head.",
           times:"3", sets:2, reps:"10", hold:10, repsNote:"reps",
-          scene:sceneChinTuck },
+          scene:sceneChinTuck, vb:"48 52 186 124" },
         { id:"cervical-iso", name:"Cervical Isometrics", sub:"4 directions", target:"Cervical stabilizers",
           cue:"Sit tall. Put your palm on your forehead, then each side of your head, then the back of your head. Push gently — about 20–30% effort — while your head does not move.",
           times:"2", sets:1, reps:"5", hold:5, repsNote:"each direction",
-          scene:sceneCervIso },
+          scene:sceneCervIso, vb:"74 36 180 120" },
         { id:"scap-squeeze", name:"Shoulder Blade Squeeze", sub:"Scapular retraction", target:"Mid & lower trapezius",
           cue:"Sit or stand tall. Draw your shoulder blades down and back toward your spine without shrugging. Your chest opens and your chin stays level.",
           times:"3", sets:2, reps:"10", hold:10, repsNote:"reps",
-          scene:sceneScap },
+          scene:sceneScap, vb:"78 52 172 115" },
         { id:"pelvic-tilt", name:"Pelvic Tilt", sub:"Lumbar control", target:"Lumbar / core control",
           cue:"Lie on your back, knees bent, feet flat. Gently flatten your lower back into the mat by tightening your belly. Keep breathing normally.",
           times:"2", sets:2, reps:"10", hold:5, repsNote:"reps",
-          scene:scenePelvic },
+          scene:scenePelvic, vb:"34 98 172 115" },
         { id:"cat-cow", name:"Cat–Cow", sub:"Spinal mobility", target:"Thoracolumbar mobility",
           cue:"On hands and knees. Slowly round your back and tuck your chin, then gently arch and lift your tailbone. Stay inside a comfortable range.",
           times:"2", sets:2, reps:"10", hold:3, repsNote:"each end",
-          scene:sceneCatCow }
+          scene:sceneCatCow, vb:"54 58 172 115" }
       ]
     },
     2: {
@@ -909,31 +936,31 @@ img,svg{max-width:100%}
         { id:"bird-dog", name:"Bird–Dog", sub:"Trunk control", target:"Trunk & multifidus",
           cue:"On hands and knees, reach one arm forward and the opposite leg back at hip height. Keep your back flat and hips level — do not let the low back sag.",
           times:"2", sets:2, reps:"8", hold:5, repsNote:"each side",
-          scene:sceneBirdDog },
+          scene:sceneBirdDog, vb:"22 54 242 161" },
         { id:"glute-bridge", name:"Glute Bridge", sub:"Hip extension", target:"Gluteals & core",
           cue:"On your back, knees bent, feet flat. Squeeze your glutes and lift your hips until knees, hips and shoulders form a straight line. Lower slowly.",
           times:"2", sets:2, reps:"12", hold:2, repsNote:"reps",
-          scene:sceneBridge },
+          scene:sceneBridge, vb:"34 88 182 121" },
         { id:"wall-angel", name:"Wall Angel", sub:"Scapular upward rotation", target:"Scapular upward rotation",
           cue:"Stand with your back and head against a wall, arms in a goalpost. Slide your arms slowly up and down while your ribs stay down and your lower back stays near the wall.",
           times:"2", sets:2, reps:"10", hold:3, repsNote:"reps",
-          scene:sceneWallAngel },
+          scene:sceneWallAngel, vb:"98 40 142 95" },
         { id:"band-row", name:"Resistance Band Row", sub:"Light band", target:"Scapular retractors",
           cue:"Loop a light band around your feet (seated) or anchor it at chest height. Pull the handles to your ribs, squeeze your shoulder blades, then return slowly.",
           times:"1–2", sets:2, reps:"12", hold:2, repsNote:"reps",
-          scene:sceneBandRow },
+          scene:sceneBandRow, vb:"70 70 132 88" },
         { id:"prone-pressup", name:"Prone Press-Up", sub:"Thoracic extension", target:"Thoracic extension",
           cue:"Lie face down, hands under your shoulders. Press your chest up while your hips stay down and your low back stays relaxed. Stop well before pain.",
           times:"2", sets:2, reps:"8", hold:5, repsNote:"reps",
           note:{ kind:"substitute", label:"Substitute",
                  text:"If spinal extension makes symptoms worse or facet joint pain is present, use Dead Bug instead." },
-          scene:scenePressUp },
+          scene:scenePressUp, vb:"58 94 192 128" },
         { id:"dead-bug", name:"Dead Bug", sub:"Neutral-spine core", target:"Deep core (anti-extension)",
           cue:"Lie on your back with ribs down, arms up and knees bent to 90°. Slowly lower one arm overhead and the opposite leg toward the floor, then return. Keep your low back flat.",
           times:"2", sets:2, reps:"8", hold:3, repsNote:"each side",
           note:{ kind:"note", label:"Note",
                  text:"Neutral-spine core option. Substitute for Prone Press-Up if facet pain is present." },
-          scene:sceneDeadBug }
+          scene:sceneDeadBug, vb:"24 94 232 155" }
       ]
     }
   };
@@ -1094,7 +1121,7 @@ img,svg{max-width:100%}
     try { paint = ex.scene(F); }
     catch (err) { paint = function(){}; if (window.console) console.error("rehab figure:", ex.id, err); }
     var el2 = el.querySelector(".ex-visual svg");
-    el2.setAttribute("viewBox","0 0 300 200");
+    el2.setAttribute("viewBox", ex.vb || "0 0 300 200");
 
     var card = { el: el, ex: ex, paint: paint, t0: performance.now(), visible: true,
                  phaseEl: el.querySelector(".phase"), phaseText: el.querySelector(".ptext") };
