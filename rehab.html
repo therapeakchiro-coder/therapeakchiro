@@ -904,6 +904,31 @@ img,svg{max-width:100%}
     };
   }
 
+  /* Auto-frame: fit the viewBox to what the figure actually occupies ----- */
+  function fitView(card, svg){
+    var pad = 9, x0=1e9, y0=1e9, x1=-1e9, y1=-1e9;
+    function scan(){
+      for (var i=0;i<svg.children.length;i++){
+        var e = svg.children[i];
+        if (e.getAttribute("data-bg")) continue;
+        var b;
+        try { b = e.getBBox(); } catch(err){ continue; }
+        if (!b || (!b.width && !b.height)) continue;
+        if (b.x < x0) x0 = b.x; if (b.y < y0) y0 = b.y;
+        if (b.x+b.width > x1) x1 = b.x+b.width;
+        if (b.y+b.height > y1) y1 = b.y+b.height;
+      }
+    }
+    card.paint(0); scan();
+    card.paint(1); scan();
+    if (x1 <= x0 || y1 <= y0) return;
+    x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+    var w = x1-x0, h = y1-y0, target = 300/190;
+    if (w/h < target){ var nw = h*target; x0 -= (nw-w)/2; w = nw; }
+    else { var nh = w/target; y0 -= (nh-h)/2; h = nh; }
+    svg.setAttribute("viewBox", [x0.toFixed(1),y0.toFixed(1),w.toFixed(1),h.toFixed(1)].join(" "));
+  }
+
   /* ======================================================================
      3. Program data (matches work/mva/build_charts.py exactly)
      ====================================================================== */
@@ -1237,7 +1262,7 @@ img,svg{max-width:100%}
       var c = buildCard(ex, i);
       listEl.appendChild(c.el);
       cards.push(c);
-      try { fitView(c, c.el.querySelector(".ex-visual svg")); } catch(err){ window.__fitErr = (window.__fitErr||"") + "[" + ex.id + ": " + err.message + "]"; }
+      try { fitView(c, c.el.querySelector(".ex-visual svg")); } catch(err){}
     });
     $("heroKicker").textContent = data.kicker;
     $("heroTitle").innerHTML = data.title;
