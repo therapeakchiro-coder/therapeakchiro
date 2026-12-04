@@ -252,7 +252,7 @@ img,svg{max-width:100%}
 .dose div:last-child{border-right:0}
 .dose dt{font-size:.55rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#93a19c;margin:0 0 3px}
 .dose dd{margin:0;font-size:.98rem;font-weight:700;color:var(--teal-dark);line-height:1.15;font-variant-numeric:tabular-nums}
-.dose dd small{font-weight:600;font-size:.66rem;color:#7d8c87}
+.dose dd small{display:block;font-weight:600;font-size:.6rem;line-height:1.25;color:#7d8c87;margin-top:2px;letter-spacing:.01em}
 
 .actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .timer{
@@ -1074,7 +1074,7 @@ img,svg{max-width:100%}
       + "<dl class='dose'>"
       + "<div><dt>Times / day</dt><dd>"+ex.times+"<small>×</small></dd></div>"
       + "<div><dt>Sets</dt><dd>"+ex.sets+"</dd></div>"
-      + "<div><dt>Reps</dt><dd>"+ex.reps+"<small> "+ex.repsNote+"</small></dd></div>"
+      + "<div><dt>Reps</dt><dd>"+ex.reps+"<small>"+ex.repsNote+"</small></dd></div>"
       + "<div><dt>Hold</dt><dd>"+ex.hold+"<small>s</small></dd></div>"
       + "</dl>";
 
