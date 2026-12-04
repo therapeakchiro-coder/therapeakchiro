@@ -568,7 +568,7 @@ img,svg{max-width:100%}
     F.line("thigh",INK,5); F.line("shin",INK,5); F.line("foot",INK,5);
     F.path("spine",INK,6,1);
     F.line("shoulder",INK,4.4);
-    F.path("arm",ACC,4.8);
+    F.path("arm",INK,4.8);
     F.path("armFar",INK_F,4.4,.45);
     F.circle("head",0,0,11,HEADF,{stroke:INK,"stroke-width":4.4});
     F.circle("eye",0,0,1.7,INK);
@@ -606,7 +606,7 @@ img,svg{max-width:100%}
     arrow(F,"aR",194,80,176,80,ACC,2.2);
 
     return function(p){
-      F.ln("spine",P(150,102),P(150,128));
+      F.ln("spine",P(150,96),P(150,130));
       F.ln("shoulders",P(112,130),P(188,130));
       F.ln("armL",P(112,130),P(104,158));
       var press = 2.6*Math.sin(p*Math.PI);
