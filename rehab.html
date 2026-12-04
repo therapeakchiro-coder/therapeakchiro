@@ -712,7 +712,6 @@ img,svg{max-width:100%}
     /* Two illustrations of the same patient-mannequin: start (under) and hold (over).
        paint(0..1) dissolves one into the other, in step with the phase clock. */
     var imgHold = el.querySelector(".f-hold");
-    var imgStart = el.querySelector(".f-start");
     var paint = function(p){
       /* Halfway through the slow move the two illustrations trade places with a
          short dissolve, so the pose changes once per beat instead of ghosts. */
