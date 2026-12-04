@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /rehab.html
 
 Sitemap: https://therapeakchiro.com/sitemap.xml

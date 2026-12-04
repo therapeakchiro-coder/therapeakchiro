@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Patient Rehab Guide | Therapeak Chiropractic</title>
+  <meta name="description" content="Private in-home rehabilitation program for Therapeak Chiropractic patients.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <meta name="theme-color" content="#10222e">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rehab Guide">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   Therapeak Chiropractic — Patient Rehab Guide
+   Mobile-first. Self-contained: no dependency on styles.css.
+   ========================================================================== */
+:root{
+  --ink:#10222e; --ink-2:#17313f; --body:#43555f; --muted:#5f6f78;
+  --teal:#12736a; --teal-dark:#0c5a53; --teal-soft:#e3efec;
+  --sage:#e4ede6; --sage-soft:#eef3ee; --paper:#fbf9f5; --white:#fff;
+  --line:#e5e1d8; --line-soft:#efebe3;
+  --red:#a83228; --red-bg:#fbefed; --red-line:#e9c9c3;
+  --amber:#8a6a25; --amber-bg:#fbf4e4;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --r-sm:10px; --r:16px; --r-lg:22px;
+  --shadow-sm:0 1px 2px rgba(16,34,46,.05),0 6px 18px -10px rgba(16,34,46,.16);
+  --shadow:0 2px 6px rgba(16,34,46,.05),0 24px 46px -26px rgba(16,34,46,.30);
+  --bar-h:56px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 12px)}
+body{
+  margin:0;background:var(--paper);color:var(--body);
+  font-family:var(--sans);font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+h1,h2,h3,h4{margin:0 0 .35em;color:var(--ink);font-family:var(--serif);font-weight:600;line-height:1.15;letter-spacing:-.015em}
+p{margin:0 0 .9em}
+p:last-child{margin-bottom:0}
+a{color:var(--teal-dark);text-decoration:none}
+button{font:inherit;color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+/* ------------------------------------------------------------------ Gate */
+.gate{
+  position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #ffffff 0%, #f7f6f1 42%, #eef2ee 100%);
+  padding:calc(18px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+  overflow-y:auto;overscroll-behavior:contain;
+  -webkit-tap-highlight-color:transparent;
+}
+.gate-inner{width:100%;max-width:400px;margin:auto;text-align:center}
+.gate-mark{width:60px;height:auto;margin:0 auto 14px;display:block}
+.gate-kicker{
+  font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--teal);margin:0 0 10px;
+}
+.gate h1{font-size:clamp(1.6rem,6.2vw,2rem);margin-bottom:8px}
+.gate-lede{font-size:.95rem;color:var(--muted);margin:0 auto 22px;max-width:30ch}
+
+.dots{display:flex;justify-content:center;gap:14px;margin:0 0 6px;height:24px}
+.dot{
+  width:15px;height:15px;border-radius:50%;border:1.6px solid #c8d2ce;background:transparent;
+  transition:transform .18s ease,background .18s ease,border-color .18s ease;
+}
+.dot.on{background:var(--teal);border-color:var(--teal);transform:scale(1.12)}
+.dots.shake{animation:shake .42s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shake{
+  10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)} 40%,60%{transform:translateX(7px)}
+}
+.gate-error{
+  min-height:38px;margin:8px 0 6px;font-size:.83rem;line-height:1.45;color:var(--red);
+  opacity:0;transition:opacity .2s ease;
+}
+.gate-error.on{opacity:1}
+.gate-error a{color:var(--red);text-decoration:underline;text-underline-offset:2px}
+
+.keypad{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  max-width:300px;margin:0 auto;
+}
+.key{
+  -webkit-appearance:none;appearance:none;border:1px solid var(--line);
+  background:var(--white);border-radius:16px;height:58px;
+  font-size:1.4rem;font-weight:600;color:var(--ink);letter-spacing:.02em;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 0 rgba(16,34,46,.04);
+  transition:transform .1s ease,background .15s ease,border-color .15s ease;
+  touch-action:manipulation;cursor:pointer;
+}
+.key:active{transform:scale(.96);background:var(--sage-soft);border-color:#cfdcd6}
+.key.ghost{background:transparent;border-color:transparent;box-shadow:none}
+.key.ghost:active{background:#eaeae3}
+.key svg{width:24px;height:24px;fill:none;stroke:var(--body);stroke-width:1.9;stroke-linecap:round}
+.gate-foot{margin:20px 0 0;font-size:.76rem;color:#8b9899;line-height:1.5}
+.gate-foot strong{color:var(--muted);font-weight:600}
+
+/* ------------------------------------------------------------------- App */
+.app{opacity:0;transition:opacity .35s ease}
+.app.in{opacity:1}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px 10px;
+  padding-top:calc(12px + env(safe-area-inset-top));
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand img{width:34px;height:auto}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{font-family:var(--serif);font-size:1.02rem;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.brand-sub{font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.top-actions{display:flex;gap:6px}
+.icon-btn{
+  -webkit-appearance:none;appearance:none;border:1px solid var(--line);background:var(--white);
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;cursor:pointer;
+  color:var(--muted);transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.icon-btn:active{background:var(--sage-soft)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn[aria-pressed="true"]{color:var(--teal);border-color:#bcd7cf;background:var(--teal-soft)}
+
+/* sticky stage bar */
+.bar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,249,245,.93);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line-soft);
+  padding:9px 18px 10px;
+}
+.seg{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eeece4;
+  border-radius:13px;padding:4px;position:relative;
+}
+.seg button{
+  -webkit-appearance:none;appearance:none;border:0;background:transparent;cursor:pointer;
+  padding:9px 6px;border-radius:10px;font-size:.83rem;font-weight:600;color:var(--muted);
+  line-height:1.2;transition:color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.seg button .seg-sub{display:block;font-size:.68rem;font-weight:500;color:#8b9791;margin-top:1px;letter-spacing:.01em}
+.seg button[aria-selected="true"]{
+  background:var(--white);color:var(--ink);
+  box-shadow:0 1px 2px rgba(16,34,46,.10),0 2px 8px -4px rgba(16,34,46,.22);
+}
+.seg button[aria-selected="true"] .seg-sub{color:var(--teal)}
+.progress-line{display:flex;align-items:center;gap:9px;margin-top:9px;font-size:.72rem;color:var(--muted)}
+.progress-line .track{flex:1;height:5px;border-radius:99px;background:#e7e6de;overflow:hidden}
+.progress-line .fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1b9086,#12736a);transition:width .45s cubic-bezier(.22,.75,.3,1)}
+.progress-line b{font-weight:700;color:var(--teal-dark);font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{padding:20px 18px 4px}
+.hero .kicker{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+.hero h1{font-size:clamp(1.55rem,6.4vw,2.05rem);margin-bottom:6px}
+.hero h1 em{font-style:normal;color:var(--teal);white-space:nowrap}
+.hero p{font-size:.92rem;color:var(--muted);max-width:44ch}
+.stage-note{
+  margin:14px 0 0;padding:11px 13px;border-radius:12px;background:var(--sage-soft);
+  border:1px solid #dbe7e0;font-size:.82rem;color:#33564f;display:flex;gap:9px;align-items:flex-start;
+}
+.stage-note svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:var(--teal);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* red flags */
+.flags{
+  margin:18px 18px 0;padding:14px 14px 13px;border-radius:14px;
+  background:var(--red-bg);border:1px solid var(--red-line);
+}
+.flags h2{
+  font-family:var(--sans);font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--red);margin:0 0 7px;display:flex;align-items:center;gap:7px;
+}
+.flags h2 svg{width:15px;height:15px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round}
+.flags ul{margin:0;padding-left:16px;font-size:.83rem;color:#7b3c34;line-height:1.5}
+.flags li{margin:0 0 3px}
+.flags li:last-child{margin-bottom:0}
+.flags .after{margin-top:8px;font-size:.79rem;color:#8a5348;font-style:italic}
+
+/* exercise list */
+.list{padding:16px 14px 4px;display:flex;flex-direction:column;gap:14px}
+
+.ex{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-sm);overflow:hidden;
+  transition:border-color .3s ease,box-shadow .3s ease;
+}
+.ex.done{border-color:#c3ddd3;box-shadow:0 2px 6px rgba(18,115,106,.06),0 18px 34px -26px rgba(18,115,106,.5)}
+.ex-visual{position:relative;background:linear-gradient(178deg,#f7faf8 0%,#eef5f2 100%);border-bottom:1px solid #e8efea}
+.ex-visual svg{display:block;width:100%;height:auto}
+.phase{
+  position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.86);
+  border:1px solid #dfe8e3;font-size:.66rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted);
+  transition:background .25s ease,color .25s ease,border-color .25s ease;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.phase .pdot{width:6px;height:6px;border-radius:50%;background:#b9c6c1;transition:background .25s ease}
+.phase.hold{background:var(--teal);border-color:var(--teal);color:#fff}
+.phase.hold .pdot{background:#a9e8d9;animation:blink 1.1s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+.ex-body{padding:15px 15px 16px}
+.ex-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ex-num{
+  width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-size:.76rem;font-weight:700;flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.ex-target{font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8b9899}
+.ex.done .ex-num{background:#0d8a6f}
+.ex-name{font-size:1.22rem;margin:0 0 7px;line-height:1.2}
+.ex-name .ex-sub{display:block;font-family:var(--sans);font-size:.73rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:2px}
+.ex-cue{font-size:.9rem;line-height:1.55;color:var(--body);margin:0 0 13px}
+
+.note{
+  display:flex;gap:9px;padding:10px 11px;border-radius:11px;margin:0 0 13px;
+  background:#f0f6f4;border:1px solid #cfe3dd;font-size:.79rem;line-height:1.45;color:#25504a;
+}
+.note.substitute{background:var(--amber-bg);border-color:#e7d9b4;color:#6c531d}
+.note .tag{
+  flex:none;align-self:flex-start;font-size:.58rem;font-weight:800;letter-spacing:.11em;
+  padding:3px 7px;border-radius:5px;background:var(--teal);color:#fff;margin-top:1px;
+}
+.note.substitute .tag{background:#9a7526}
+
+.dose{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  background:#f7f9f7;border:1px solid #e6ece8;border-radius:12px;overflow:hidden;
+  margin:0 0 14px;
+}
+.dose div{padding:8px 9px 9px;border-right:1px solid #e6ece8}
+.dose div:last-child{border-right:0}
+.dose dt{font-size:.55rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#93a19c;margin:0 0 3px}
+.dose dd{margin:0;font-size:.98rem;font-weight:700;color:var(--teal-dark);line-height:1.15;font-variant-numeric:tabular-nums}
+.dose dd small{font-weight:600;font-size:.66rem;color:#7d8c87}
+
+.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.timer{
+  -webkit-appearance:none;appearance:none;border:1px solid #cfe0da;background:var(--white);
+  border-radius:12px;padding:0 13px 0 4px;height:46px;display:inline-flex;align-items:center;gap:9px;
+  cursor:pointer;flex:1;min-width:0;transition:background .15s ease,border-color .15s ease;
+  touch-action:manipulation;
+}
+.timer:active{background:#f2f8f6}
+.timer .ring{position:relative;width:38px;height:38px;flex:none}
+.timer .ring svg{width:38px;height:38px;transform:rotate(-90deg);display:block}
+.timer .ring .bgc{fill:none;stroke:#e2ece7;stroke-width:3.4}
+.timer .ring .fgc{fill:none;stroke:var(--teal);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:0;transition:stroke-dashoffset .1s linear}
+.timer .ring .num{
+  position:absolute;inset:0;display:grid;place-items:center;font-size:.68rem;font-weight:800;
+  color:var(--teal-dark);font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+}
+.timer .ring svg .play{fill:var(--teal)}
+.timer .tlabel{font-size:.78rem;font-weight:600;color:var(--ink);line-height:1.15;text-align:left;white-space:nowrap}
+.timer .tlabel small{display:block;font-size:.64rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.timer.running{border-color:var(--teal);background:#f1f8f6}
+.timer.done{border-color:#bfe0d2;background:#eef8f2}
+
+.sets{display:flex;gap:6px;flex-wrap:wrap}
+.pill{
+  -webkit-appearance:none;appearance:none;border:1px solid #d9dfd9;background:var(--white);
+  border-radius:11px;padding:0 11px;height:46px;min-width:52px;cursor:pointer;
+  font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.02em;
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transition:all .16s ease;touch-action:manipulation;line-height:1;
+}
+.pill .chk{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.35}
+.pill[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.pill[aria-pressed="true"] .chk{opacity:1}
+
+/* guide + footer */
+.guide{margin:6px 18px 0;padding:16px;border-radius:var(--r);background:var(--white);border:1px solid var(--line)}
+.guide h2{font-size:1.05rem;margin-bottom:8px}
+.guide ul{margin:0;padding-left:17px;font-size:.84rem;line-height:1.55;color:var(--body)}
+.guide li{margin-bottom:5px}
+.guide li:last-child{margin-bottom:0}
+
+.contact{margin:16px 14px 0;padding:18px 16px;border-radius:var(--r-lg);background:var(--ink);color:#cfdcd9}
+.contact .kicker{font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7fc0b3;margin:0 0 7px}
+.contact h2{color:#fff;font-size:1.22rem;margin-bottom:9px}
+.contact p{font-size:.84rem;color:#b9c9c6;margin-bottom:14px}
+.contact .cta{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:12px 16px;border-radius:11px;font-size:.84rem;font-weight:600;
+  text-decoration:none;transition:transform .12s ease,background .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-ghost{background:rgba(255,255,255,.1);color:#e7f1ee;border:1px solid rgba(255,255,255,.18)}
+.contact address{font-style:normal;font-size:.79rem;color:#9fb2ae;margin-top:14px;line-height:1.55}
+
+.site-foot{padding:20px 18px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.site-foot p{font-size:.72rem;color:#96a29d;line-height:1.55;margin:0 auto;max-width:40ch}
+.site-foot .disclaimer{margin-top:8px;font-size:.68rem;color:#a8b2ae}
+
+/* staggered entrance */
+.app.in .ex{animation:rise .5s cubic-bezier(.22,.75,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (min-width:620px){
+  .gate-inner{max-width:420px}
+  .list{padding:18px 20px 4px}
+  .flags,.hero,.guide,.contact{margin-left:20px;margin-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .app.in .ex{animation:none}
+  .dots.shake{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ============================ PASSCODE GATE ============================ -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <img class="gate-mark" src="assets/logo-mark.png" alt="" width="60" height="52">
+    <p class="gate-kicker">Therapeak Chiropractic</p>
+    <h1>Patient Rehab Guide</h1>
+    <p class="gate-lede">Enter your 4-digit clinic code to open your exercise program.</p>
+
+    <div class="dots" id="dots" aria-hidden="true">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <p class="gate-error" id="gateError" role="alert" aria-live="assertive"></p>
+
+    <div class="keypad" id="keypad" role="group" aria-label="Clinic code keypad">
+      <button class="key" type="button" data-k="1">1</button>
+      <button class="key" type="button" data-k="2">2</button>
+      <button class="key" type="button" data-k="3">3</button>
+      <button class="key" type="button" data-k="4">4</button>
+      <button class="key" type="button" data-k="5">5</button>
+      <button class="key" type="button" data-k="6">6</button>
+      <button class="key" type="button" data-k="7">7</button>
+      <button class="key" type="button" data-k="8">8</button>
+      <button class="key" type="button" data-k="9">9</button>
+      <button class="key ghost" type="button" data-k="del" aria-label="Delete last digit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9L3.4 12.6a1 1 0 0 1 0-1.2Z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>
+      </button>
+      <button class="key" type="button" data-k="0">0</button>
+      <button class="key ghost" type="button" data-k="back" aria-label="Clear code">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M4 12l5-5M4 12l5 5"/></svg>
+      </button>
+    </div>
+
+    <p class="gate-foot">Your code is printed on the card from the front desk.<br><strong>Lost it? Call (425) 524-3602.</strong></p>
+  </div>
+</div>
+
+<!-- ================================ APP ================================= -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo-mark.png" alt="" width="34" height="30">
+      <span class="brand-text"><span class="brand-name">Therapeak</span><span class="brand-sub">Chiropractic</span></span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="Timer sound on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a8.5 8.5 0 0 1 0 12"/></svg>
+      </button>
+      <button class="icon-btn" id="lockBtn" type="button" aria-label="Lock this page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.6a4 4 0 0 1 8 0v2.9"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="tablist" aria-label="Rehab stage">
+      <button type="button" role="tab" id="tab1" aria-selected="true" aria-controls="panel" data-stage="1">
+        Weeks 2–4<span class="seg-sub">Light to medium</span>
+      </button>
+      <button type="button" role="tab" id="tab2" aria-selected="false" aria-controls="panel" data-stage="2">
+        Weeks 5–9<span class="seg-sub">Medium strength</span>
+      </button>
+    </div>
+    <div class="progress-line">
+      <span class="track"><span class="fill" id="progFill"></span></span>
+      <span id="progText"><b>0</b> of 10 sets</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <p class="kicker" id="heroKicker">Stage 1 of 2</p>
+      <h1 id="heroTitle">Weeks 2–4 <em>rehab</em></h1>
+      <p id="heroLede">Do these at home on the days between visits. Move slowly into a comfortable range — never into sharp pain.</p>
+      <div class="stage-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.2"/></svg>
+        <span id="stageNote">Your care team will tell you which stage you are in. Do not move ahead early — the tissue needs the full time at each stage.</span>
+      </div>
+    </section>
+
+    <section class="flags" aria-label="Stop and call the office">
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 3 20h18L12 4.5Z"/><path d="M12 10v4.2M12 17.2v.2"/></svg>Stop and call the office if you notice</h2>
+      <ul>
+        <li>Sharp or worsening pain during an exercise</li>
+        <li>Dizziness, blurred vision or fainting</li>
+        <li>Numbness, tingling or weakness in an arm or leg</li>
+        <li>A headache that builds during exercise</li>
+      </ul>
+      <p class="after">Soreness that lasts more than 1–2 hours after exercise: drop to one set and tell us at your next visit.</p>
+    </section>
+
+    <div class="list" id="list" role="tabpanel" aria-labelledby="tab1"></div>
+
+    <section class="guide">
+      <h2>How to use this page</h2>
+      <ul>
+        <li>Tap <strong>Set 1 / Set 2</strong> as you finish each set — your checks stay on this phone for the day.</li>
+        <li>Tap the <strong>hold timer</strong> and watch the figure: move on the “move”, stay still on the “hold”.</li>
+        <li>Quality before quantity. Slow, easy, no forcing — stop well before sharp pain.</li>
+        <li>Anything that feels wrong, call us before your next visit.</li>
+      </ul>
+    </section>
+
+    <section class="contact">
+      <p class="kicker">Questions or a bad day?</p>
+      <h2>We would rather hear from you early.</h2>
+      <p>Call the office and leave a message if we are with a patient — we will call you back the same day.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="tel:+14255243602">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.2l1.5 3.8-1.9 1.4a11.3 11.3 0 0 0 5.4 5.4l1.4-1.9 3.8 1.5v2.2a2.3 2.3 0 0 1-2.5 2.3A15.6 15.6 0 0 1 4.3 6a2.3 2.3 0 0 1 2.3-2.5Z"/></svg>
+          (425) 524-3602
+        </a>
+        <a class="btn btn-ghost" href="index.html#appointment">Request a visit</a>
+      </div>
+      <address>
+        Therapeak Chiropractic · Dr. Jay Ryu, DC<br>
+        15 S. Grady Way, Suite 510 · Renton, WA 98057<br>
+        By appointment
+      </address>
+    </section>
+
+    <footer class="site-foot">
+      <p>Private patient page · Please do not share this link or your clinic code.</p>
+      <p class="disclaimer">This program is individualized. Your doctor may change exercises, sets or holds at your re-examination. General guidance, not a substitute for examination. If this is an emergency, call 911.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ======================================================================
+     0. Utilities
+     ====================================================================== */
+  var NS = "http://www.w3.org/2000/svg";
+  function lerp(a,b,t){ return a + (b-a)*t; }
+  function ease(t){ return t*t*(3-2*t); }
+  function P(x,y){ return {x:x, y:y}; }
+  function $(id){ return document.getElementById(id); }
+
+  /* ======================================================================
+     1. Tiny SVG figure toolkit
+     ====================================================================== */
+  function Fig(svg){ this.svg = svg; this.m = {}; }
+  Fig.prototype.add = function(key, tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs){ e.setAttribute(k, attrs[k]); }
+    this.svg.appendChild(e); this.m[key] = e; return e;
+  };
+  Fig.prototype.rect = function(key,x,y,w,h,fill,r){
+    return this.add(key,"rect",{x:x,y:y,width:w,height:h,fill:fill,rx:r||0});
+  };
+  Fig.prototype.circle = function(key,cx,cy,r,fill,extra){
+    var a = {cx:cx,cy:cy,r:r,fill:fill};
+    if (extra) for (var k in extra) a[k] = extra[k];
+    return this.add(key,"circle",a);
+  };
+  Fig.prototype.line = function(key,c,w,op){
+    return this.add(key,"line",{stroke:c,"stroke-width":w,"stroke-linecap":"round",
+      opacity:(op===undefined?1:op)});
+  };
+  Fig.prototype.path = function(key,stroke,w,op,fill){
+    return this.add(key,"path",{fill:fill||"none",stroke:stroke||"none","stroke-width":w||0,
+      "stroke-linecap":"round","stroke-linejoin":"round",opacity:(op===undefined?1:op)});
+  };
+  Fig.prototype.ln = function(key,a,b){
+    var e=this.m[key]; e.setAttribute("x1",a.x); e.setAttribute("y1",a.y);
+    e.setAttribute("x2",b.x); e.setAttribute("y2",b.y);
+  };
+  Fig.prototype.d = function(key,d){ this.m[key].setAttribute("d",d); };
+  Fig.prototype.at = function(key,a){ var e=this.m[key]; e.setAttribute("cx",a.x); e.setAttribute("cy",a.y); };
+  Fig.prototype.tr = function(key,x,y){ this.m[key].setAttribute("transform","translate("+x+","+y+")"); };
+  Fig.prototype.op = function(key,v){ this.m[key].setAttribute("opacity",v); };
+
+  function arrow(F,key,x1,y1,x2,y2,color,w){
+    var ang = Math.atan2(y2-y1, x2-x1), a = 8.5;
+    var hx = x2-Math.cos(ang)*a, hy = y2-Math.sin(ang)*a;
+    var s = a*0.55;
+    F.path(key, color||"#12736a", w||2.2, 0.8);
+    F.d(key, "M"+x1+" "+y1+" L"+x2+" "+y2+
+      " M"+(hx+Math.sin(ang)*s)+" "+(hy-Math.cos(ang)*s)+" L"+x2+" "+y2+
+      " L"+(hx-Math.sin(ang)*s)+" "+(hy+Math.cos(ang)*s));
+  }
+
+  var SKIN="#efc8a7", SKIN_F="#dcae8d", TOPC="#1a9b94", TOP_F="#127a74",
+      PANT="#3b4751", PANT_F="#323d46", HAIR="#2e3034", MATC="#b9d3d7",
+      BANDC="#bd8b3f", WALL="#eef4ef";
+
+  function mat(F,y){
+    F.rect("mat",14,y,272,9,MATC,9);
+    F.ellipse("shadow",150,y+9,132,4,"rgba(16,34,46,.055)");
+  }
+
+  /* ======================================================================
+     2. Exercise scenes — each returns paint(progress 0..1)
+     ====================================================================== */
+
+  /* --- 1. Chin tuck (seated, side view) ------------------------------- */
+  function sceneChinTuck(F){
+    mat(F,176);
+    F.rect("chairBack",74,96,9,82,"#e7e1d3",4);
+    F.rect("chairSeat",74,150,88,9,"#e7e1d3",4);
+    F.rect("chairLeg1",80,159,7,18,"#e7e1d3",3);
+    F.rect("chairLeg2",152,159,7,18,"#e7e1d3",3);
+    F.line("thigh",PANT,17); F.line("shin",PANT_F,14); F.line("foot",PANT_F,10);
+    F.line("farArm",SKIN_F,11,.5);
+    F.path("torso",TOPC,32,1);
+    F.line("neck",SKIN,13);
+    F.line("arm",SKIN,11);
+    F.circle("hair",0,0,15.6,HAIR);
+    F.circle("head",0,0,13.4,SKIN);
+    F.circle("ghost",0,0,15.2,"none",{stroke:"#12736a","stroke-width":1.3,
+      "stroke-dasharray":"3 4",opacity:.45});
+    arrow(F,"arr",152,52,126,52,"#12736a",2.2);
+
+    return function(p){
+      var hip=P(104,152), knee=P(150,150), ankle=P(150,174), toe=P(167,174);
+      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
+      var sh=P(112,106);
+      var head=P(lerp(137,121,p), lerp(75,70,p));
+      var neckTop=P(head.x-6, head.y+13);
+      F.d("torso","M"+hip.x+" "+hip.y+" Q"+(hip.x+6)+" "+(hip.y-30)+" "+sh.x+" "+sh.y);
+      F.ln("neck",P(sh.x,sh.y-2),neckTop);
+      F.ln("arm",P(109,112),P(97,131));
+      F.ln("farArm",P(112,110),P(101,133));
+      F.at("head",head); F.at("hair",P(head.x-2.5,head.y-4.5));
+      F.at("ghost",P(137,75));
+      F.op("arr", 0.25 + 0.6*p);
+    };
+  }
+
+  /* --- 2. Cervical isometrics, 4-way (front view) --------------------- */
+  function sceneCervIso(F){
+    F.rect("wall",16,16,268,160,"#f4f8f4",14);
+    mat(F,176);
+    F.path("torso",TOPC,44,1);
+    F.line("neck",SKIN,13);
+    F.line("armL",SKIN,11); F.line("armR",SKIN,11);
+    F.line("armR2",SKIN,11);
+    F.circle("hair",0,0,20,HAIR);
+    F.circle("head",0,0,17.4,SKIN);
+    /* four directional arrows */
+    arrow(F,"aU",150,36,150,50,"#12736a",2.2);
+    arrow(F,"aD",150,108,150,94,"#12736a",2.2);
+    arrow(F,"aL",110,72,124,72,"#12736a",2.2);
+    arrow(F,"aR",190,72,176,72,"#12736a",2.2);
+
+    return function(p){
+      /* isometric: nothing moves; the hand presses, arrows pulse in turn */
+      F.d("torso","M150 104 L150 158");
+      F.ln("neck",P(150,92),P(150,106));
+      F.ln("armL",P(130,110),P(120,140));
+      F.ln("armR",P(170,110),P(178,144));
+      F.ln("armR2",P(178,144),P(196,86));
+      var press = 1.6*Math.sin(p*Math.PI);
+      F.ln("armR2",P(178,144),P(lerp(196,190,p),86));
+      F.at("head",P(150,72-press*.8));
+      F.at("hair",P(148.4,67.4-press*.8));
+      F.op("aU", .55);
+      F.op("aD", .55);
+      F.op("aL", .55);
+      F.op("aR", .55);
+    };
+  }
+
+  /* --- 3. Shoulder blade squeeze (back view, seated) ------------------ */
+  var SCAP_D = "M0 -16 Q9 -18 13 -2 Q14 12 2 14 Q-10 10 -11 -1 Q-11 -13 0 -16 Z";
+  function sceneScap(F){
+    mat(F,176);
+    F.path("torso",TOPC,50,1);
+    F.line("neck",SKIN,12);
+    F.circle("hair",0,0,17.5,HAIR);
+    F.line("armL",SKIN,11); F.line("armR",SKIN,11);
+    F.path("scapL","rgba(10,80,76,.30)",0,1,"rgba(10,80,76,.22)");
+    F.path("scapR","rgba(10,80,76,.30)",0,1,"rgba(10,80,76,.22)");
+    F.m.scapL.setAttribute("d",SCAP_D);
+    F.m.scapR.setAttribute("d",SCAP_D);
+    arrow(F,"aL",96,112,116,112,"#12736a",2.2);
+    arrow(F,"aR",204,112,184,112,"#12736a",2.2);
+    /* spine hint */
+    F.line("spine","rgba(255,255,255,.35)",2);
+
+    return function(p){
+      F.d("torso","M150 106 L150 160");
+      F.ln("neck",P(150,88),P(150,108));
+      F.at("hair",P(150,74));
+      /* arms relax back and slightly in */
+      F.ln("armL",P(lerp(124,128,p),110),P(lerp(112,114,p),142));
+      F.ln("armR",P(lerp(176,172,p),110),P(lerp(188,186,p),142));
+      F.tr("scapL", lerp(121,131,p), lerp(124,130,p));
+      F.tr("scapR", lerp(179,169,p), lerp(124,130,p));
+      F.ln("spine",P(150,108),P(150,158));
+      F.op("aL", .3+.5*p); F.op("aR", .3+.5*p);
+    };
+  }
+
+  /* --- 4. Pelvic tilt (supine, knees bent) ---------------------------- */
+  function scenePelvic(F){
+    mat(F,176);
+    F.path("torso",TOPC,34,1);
+    F.line("arm",SKIN,11);
+    F.line("thigh",PANT,17); F.line("thigh2",PANT,17);
+    F.line("shin",PANT_F,14); F.line("shin2",PANT_F,14);
+    F.line("foot",PANT_F,10); F.line("foot2",PANT_F,10);
+    F.circle("hair",0,0,15.4,HAIR);
+    F.circle("head",0,0,13.2,SKIN);
+    arrow(F,"a",114,126,114,142,"#12736a",2.2);
+
+    return function(p){
+      var head=P(46,158), sh=P(76,160), hip=P(152,161);
+      var knee=P(186,122), ankle=P(188,172), toe=P(203,173);
+      var knee2=P(190,124), ankle2=P(192,173), toe2=P(207,174);
+      F.ln("thigh",hip,knee2); F.ln("shin",knee2,ankle2); F.ln("foot",ankle2,toe2);
+      F.ln("thigh2",hip,knee); F.ln("shin2",knee,ankle); F.ln("foot2",ankle,toe);
+      var ctlY = lerp(146,163,p);
+      F.d("torso","M"+sh.x+" "+sh.y+" Q114 "+ctlY+" "+hip.x+" "+hip.y);
+      F.ln("arm",P(70,156),P(96,168));
+      F.at("head",head); F.at("hair",P(head.x-2,head.y-4));
+      F.op("a", .3+.55*p);
+    };
+  }
+
+  /* --- 5. Cat–Cow (quadruped, facing left) --------------------------- */
+  function sceneCatCow(F){
+    mat(F,176);
+    F.path("torso",TOPC,34,1);
+    F.line("armFar",SKIN_F,11,.55); F.line("legFar",PANT_F,15,.55);
+    F.line("arm",SKIN,11); F.line("leg",PANT,15); F.line("shin",PANT_F,13);
+    F.line("neck",SKIN,12);
+    F.circle("hair",0,0,15,HAIR); F.circle("head",0,0,13,SKIN);
+    arrow(F,"aUp",150,74,150,58,"#12736a",2);
+    arrow(F,"aDn",150,74,150,92,"#12736a",2);
+
+    return function(p){
+      /* p 0 = cow (sag) → 1 = cat (arch)? build as: 0 = neutral/cow, 1 = cat */
+      var sh=P(96,118), hip=P(186,120);
+      var arm=P(80,172), knee=P(200,172);
+      F.ln("arm",sh,arm); F.ln("armFar",P(104,118),P(92,170));
+      F.ln("leg",hip,knee); F.ln("shin",knee,P(206,174));
+      F.ln("legFar",P(178,120),P(192,170)); 
+      var bulge = lerp(14, -22, p);
+      var ctl = P((sh.x+hip.x)/2, (sh.y+hip.y)/2 + bulge);
+      var neck = P(sh.x-12, sh.y-10 + (p*4));
+      F.d("torso","M"+hip.x+" "+hip.y+" Q"+ctl.x+" "+ctl.y+" "+sh.x+" "+sh.y);
+      F.ln("neck",P(sh.x-1,sh.y-1),neck);
+      var head = p>0.5
+        ? P(lerp(neck.x-14, neck.x-8, (p-.5)*2), lerp(neck.y-2, neck.y+8, (p-.5)*2))
+        : P(lerp(neck.x-16, neck.x-14, p*2), lerp(neck.y-14, neck.y-2, p*2));
+      F.at("head",head); F.at("hair",P(head.x-1.5,head.y-4));
+      F.op("aUp", .15+.65*p); F.op("aDn", .8-.6*p);
+    };
+  }
+
+  /* --- 6. Bird–Dog (quadruped, facing left) -------------------------- */
+  function sceneBirdDog(F){
+    mat(F,176);
+    F.line("armFar",SKIN_F,11,.5); F.line("legFar",PANT_F,15,.5);
+    F.path("torso",TOPC,34,1);
+    F.line("arm",SKIN,11); F.line("arm2",SKIN,11);
+    F.line("leg",PANT,15); F.line("shin",PANT_F,13);
+    F.line("neck",SKIN,12);
+    F.circle("hair",0,0,15,HAIR); F.circle("head",0,0,13,SKIN);
+    F.line("spineCue","#12736a",1.6,.45);
+
+    return function(p){
+      var sh=P(94,118), hip=P(172,120);
+      /* support limbs */
+      F.ln("armFar",P(102,118),P(90,170));
+      F.ln("legFar",hip,P(164,170));
+      /* reaching arm */
+      var hand=P(lerp(80,40,p), lerp(172,112,p));
+      var elbow=P(lerp(84,70,p), lerp(146,116,p));
+      F.ln("arm",sh,elbow); F.ln("arm2",sh,hand);
+      /* reaching leg */
+      var knee=P(lerp(186,208,p), lerp(170,120,p));
+      F.ln("leg",hip,knee); F.ln("shin",knee,P(lerp(192,262,p),lerp(174,124,p)));
+      var neck=P(sh.x-12,sh.y-8);
+      F.d("torso","M"+hip.x+" "+hip.y+" Q"+((sh.x+hip.x)/2)+" "+(sh.y-2)+" "+sh.x+" "+sh.y);
+      F.ln("neck",P(sh.x-1,sh.y-2),neck);
+      var head=P(neck.x-12, neck.y-2);
+      F.at("head",head); F.at("hair",P(head.x-1.5,head.y-4));
+      var g = 1-p*0.6;
+      F.op("spineCue", .5*g);
+      F.d("spineCue","M"+(sh.x+4)+" "+(sh.y-14)+" L"+(hip.x-2)+" "+(hip.y-14));
+    };
+  }
+
+  /* --- 7. Glute bridge (supine) -------------------------------------- */
+  function sceneBridge(F){
+    mat(F,176);
+    F.path("torso",TOPC,34,1);
+    F.line("arm",SKIN,11);
+    F.line("thigh",PANT,17); F.line("shin",PANT_F,14); F.line("foot",PANT_F,10);
+    F.line("thigh2",PANT_F,15); F.line("shin2",PANT_F,12);
+    F.circle("hair",0,0,15.2,HAIR); F.circle("head",0,0,13,SKIN);
+    arrow(F,"a",150,94,150,112,"#12736a",2.2);
+
+    return function(p){
+      var head=P(44,160), sh=P(74,161);
+      var hip=P(150, lerp(162,124,p));
+      var knee=P(lerp(190,212,p), lerp(122,122,p));
+      var ankle=P(196,172), toe=P(211,173);
+      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
+      F.ln("thigh2",P(hip.x-2,hip.y+2),P(knee.x-2,knee.y+3));
+      F.ln("shin2",P(knee.x-2,knee.y+3),P(ankle.x-3,ankle.y));
+      F.d("torso","M"+hip.x+" "+hip.y+" Q"+lerp(112,116,p)+" "+lerp(150,146,p)+" "+sh.x+" "+sh.y);
+      F.ln("arm",P(70,158),P(96,170));
+      F.at("head",head); F.at("hair",P(head.x-2,head.y-4));
+      F.op("a", .25+.65*p);
+    };
+  }
+
+  /* --- 8. Wall angel (front view, standing) --------------------------- */
+  function sceneWallAngel(F){
+    F.rect("wall",16,14,268,162,"#f2f7f2",14);
+    mat(F,176);
+    F.path("torso",TOPC,44,1);
+    F.line("neck",SKIN,12);
+    F.circle("hair",0,0,16.5,HAIR); F.circle("head",0,0,14.2,SKIN);
+    F.line("legL",PANT,16); F.line("legR",PANT,16);
+    F.line("armL",SKIN,10.5); F.line("armR",SKIN,10.5);
+    F.line("armL2",SKIN,10.5); F.line("armR2",SKIN,10.5);
+    arrow(F,"aUp",110,44,110,28,"#12736a",2.2);
+    arrow(F,"aUp2",190,44,190,28,"#12736a",2.2);
+
+    return function(p){
+      F.d("torso","M150 100 L150 148");
+      F.ln("neck",P(150,84),P(150,100));
+      F.at("head",P(150,64)); F.at("hair",P(148.6,59));
+      F.ln("legL",P(142,146),P(140,172));
+      F.ln("legR",P(158,146),P(160,172));
+      /* goalpost arms sliding up the wall */
+      var ex = lerp(102,110,p), ey = lerp(90,64,p);
+      var wx = lerp(104,118,p), wy = lerp(60,32,p);
+      F.ln("armL2",P(128,102),P(ex,ey));
+      F.ln("armL",P(ex,ey),P(wx,wy));
+      F.ln("armR2",P(172,102),P(300-ex,ey));
+      F.ln("armR",P(300-ex,ey),P(300-wx,wy));
+      F.op("aUp", .2+.6*p); F.op("aUp2", .2+.6*p);
+    };
+  }
+
+  /* --- 9. Resistance band row (seated, side view) -------------------- */
+  function sceneBandRow(F){
+    mat(F,176);
+    F.rect("chairBack",92,98,9,80,"#e7e1d3",4);
+    F.rect("chairSeat",92,150,84,9,"#e7e1d3",4);
+    F.rect("chairLeg1",98,159,7,18,"#e7e1d3",3);
+    F.rect("chairLeg2",166,159,7,18,"#e7e1d3",3);
+    F.line("thigh",PANT,17); F.line("shin",PANT_F,14); F.line("foot",PANT_F,10);
+    F.line("band","#bd8b3f",3.4,.9);
+    F.path("torso",TOPC,32,1);
+    F.line("neck",SKIN,13);
+    F.line("farArm",SKIN_F,11,.5);
+    F.line("upper",SKIN,11); F.line("fore",SKIN,10);
+    F.circle("hair",0,0,15.4,HAIR); F.circle("head",0,0,13.2,SKIN);
+    arrow(F,"a",186,96,148,104,"#12736a",2.2);
+
+    return function(p){
+      var hip=P(120,152), knee=P(166,148), ankle=P(170,172), toe=P(186,173);
+      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
+      var sh=P(126,106), head=P(140,74);
+      F.d("torso","M"+hip.x+" "+hip.y+" Q"+(hip.x+4)+" "+(hip.y-28)+" "+sh.x+" "+sh.y);
+      F.ln("neck",P(sh.x+1,sh.y-2),P(head.x-4,head.y+12));
+      F.at("head",head); F.at("hair",P(head.x-2,head.y-4));
+      var elbow=P(lerp(154,110,p), lerp(108,126,p));
+      var hand=P(lerp(180,130,p), lerp(106,112,p));
+      F.ln("upper",sh,elbow); F.ln("fore",elbow,hand);
+      F.ln("farArm",P(sh.x-2,sh.y+2),P(lerp(150,112,p),lerp(112,128,p)));
+      /* band from hands to feet */
+      var anchor=P(178,170);
+      var len = Math.hypot(hand.x-anchor.x, hand.y-anchor.y);
+      var sag = Math.max(0,(len-62))*0.45;
+      F.d("band","M"+hand.x+" "+hand.y+" Q"+((hand.x+anchor.x)/2)+" "+((hand.y+anchor.y)/2+sag)+" "+anchor.x+" "+anchor.y);
+      F.op("a", .15+.55*p);
+    };
+  }
+
+  /* --- 10. Prone press-up (prone, side view) ------------------------- */
+  function scenePressUp(F){
+    mat(F,176);
+    F.line("leg",PANT,17); F.line("shin",PANT_F,15); F.line("foot",PANT_F,10);
+    F.line("legFar",PANT_F,15,.55);
+    F.path("torso",TOPC,32,1);
+    F.line("neck",SKIN,13);
+    F.line("upper",SKIN,11); F.line("fore",SKIN,10);
+    F.circle("hair",0,0,15,HAIR); F.circle("head",0,0,13,SKIN);
+    arrow(F,"aHip",162,150,162,166,"#12736a",2.2);
+
+    return function(p){
+      var hip=P(162,166);
+      F.ln("leg",hip,P(206,170)); F.ln("shin",P(206,170),P(244,171)); F.ln("foot",P(244,171),P(256,169));
+      F.ln("legFar",P(162,168),P(202,172));
+      var sh=P(lerp(96,116,p), lerp(160,128,p));
+      var head=P(lerp(64,86,p), lerp(152,110,p));
+      F.d("torso","M"+hip.x+" "+hip.y+" Q"+lerp(132,126,p)+" "+lerp(166,150,p)+" "+sh.x+" "+sh.y);
+      F.ln("neck",P(sh.x-2,sh.y),P(head.x+6,head.y+11));
+      F.at("head",head); F.at("hair",P(head.x-2,head.y-4));
+      var elbow=P(lerp(78,112,p), lerp(148,148,p));
+      var hand=P(lerp(92,96,p), lerp(170,171,p));
+      F.ln("upper",sh,elbow); F.ln("fore",elbow,hand);
+      F.op("aHip", .2+.6*p);
+    };
+  }
+
+  /* --- 11. Dead bug (supine, side view) ------------------------------ */
+  function sceneDeadBug(F){
+    mat(F,176);
+    F.path("torso",TOPC,34,1);
+    F.line("arm",SKIN,11); F.line("arm2",SKIN,10.5); F.line("fore",SKIN,10.5);
+    F.line("thigh",PANT,17); F.line("shin",PANT_F,14); F.line("foot",PANT_F,10);
+    F.line("thigh2",PANT_F,15); F.line("shin2",PANT_F,13);
+    F.circle("hair",0,0,15.2,HAIR); F.circle("head",0,0,13,SKIN);
+    F.line("flat","#12736a",1.6,.4);
+
+    return function(p){
+      var head=P(42,160), sh=P(74,161), hip=P(152,162);
+      F.d("torso","M"+hip.x+" "+hip.y+" Q112 160 "+sh.x+" "+sh.y);
+      F.ln("flat",P(80,170),P(146,171));
+      F.at("head",head); F.at("hair",P(head.x-2,head.y-4));
+      /* static arm */
+      F.ln("arm2",P(sh.x,sh.y-2),P(sh.x-2,sh.y-24));
+      /* lowering arm overhead */
+      var elbow=P(lerp(72,56,p), lerp(140,150,p));
+      var hand=P(lerp(72,38,p), lerp(118,148,p));
+      F.ln("arm",P(sh.x,sh.y-2),elbow); F.ln("fore",elbow,hand);
+      /* tabletop leg */
+      F.ln("thigh2",hip,P(186,136)); F.ln("shin2",P(186,136),P(216,134));
+      /* extending leg */
+      var knee=P(lerp(190,204,p), lerp(132,150,p));
+      var ankle=P(lerp(222,258,p), lerp(130,166,p));
+      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,P(ankle.x+11,ankle.y-3));
+      F.op("flat", .15+.45*p);
+    };
+  }
+
+  /* ======================================================================
+     3. Program data (matches work/mva/build_charts.py exactly)
+     ====================================================================== */
+  var STAGES = {
+    1: {
+      kicker:"Stage 1 of 2 · Weeks 2–4",
+      title:'Weeks 2–4 <em>rehab</em>',
+      lede:"Do these at home on the days between visits. Move slowly into a comfortable range — never into sharp pain.",
+      note:"Weeks 2–4 rebuild control: small range, easy effort, no forcing. Quality of movement comes before strength.",
+      exercises:[
+        { id:"chin-tuck", name:"Chin Tuck", sub:"Deep neck flexor", target:"Cervical deep flexors",
+          cue:"Lie on your back or sit tall. Slide your chin straight back to make a gentle “double chin” — eyes stay level and your neck stays long. No tipping the head.",
+          times:"3", sets:2, reps:"10", hold:10, repsNote:"reps",
+          scene:sceneChinTuck },
+        { id:"cervical-iso", name:"Cervical Isometrics", sub:"4 directions", target:"Cervical stabilizers",
+          cue:"Sit tall. Put your palm on your forehead, then each side of your head, then the back of your head. Push gently — about 20–30% effort — while your head does not move.",
+          times:"2", sets:1, reps:"5", hold:5, repsNote:"each direction",
+          scene:sceneCervIso },
+        { id:"scap-squeeze", name:"Shoulder Blade Squeeze", sub:"Scapular retraction", target:"Mid & lower trapezius",
+          cue:"Sit or stand tall. Draw your shoulder blades down and back toward your spine without shrugging. Your chest opens and your chin stays level.",
+          times:"3", sets:2, reps:"10", hold:10, repsNote:"reps",
+          scene:sceneScap },
+        { id:"pelvic-tilt", name:"Pelvic Tilt", sub:"Lumbar control", target:"Lumbar / core control",
+          cue:"Lie on your back, knees bent, feet flat. Gently flatten your lower back into the mat by tightening your belly. Keep breathing normally.",
+          times:"2", sets:2, reps:"10", hold:5, repsNote:"reps",
+          scene:scenePelvic },
+        { id:"cat-cow", name:"Cat–Cow", sub:"Spinal mobility", target:"Thoracolumbar mobility",
+          cue:"On hands and knees. Slowly round your back and tuck your chin, then gently arch and lift your tailbone. Stay inside a comfortable range.",
+          times:"2", sets:2, reps:"10", hold:3, repsNote:"each end",
+          scene:sceneCatCow }
+      ]
+    },
+    2: {
+      kicker:"Stage 2 of 2 · Weeks 5–9",
+      title:'Weeks 5–9 <em>rehab</em>',
+      lede:"Keep the same slow tempo you learned in Weeks 2–4 — the work now is resistance, longer holds and trunk control.",
+      note:"If extension work like the Prone Press-Up aggravates your back or facet joints, use the Dead Bug instead.",
+      exercises:[
+        { id:"bird-dog", name:"Bird–Dog", sub:"Trunk control", target:"Trunk & multifidus",
+          cue:"On hands and knees, reach one arm forward and the opposite leg back at hip height. Keep your back flat and hips level — do not let the low back sag.",
+          times:"2", sets:2, reps:"8", hold:5, repsNote:"each side",
+          scene:sceneBirdDog },
+        { id:"glute-bridge", name:"Glute Bridge", sub:"Hip extension", target:"Gluteals & core",
+          cue:"On your back, knees bent, feet flat. Squeeze your glutes and lift your hips until knees, hips and shoulders form a straight line. Lower slowly.",
+          times:"2", sets:2, reps:"12", hold:2, repsNote:"reps",
+          scene:sceneBridge },
+        { id:"wall-angel", name:"Wall Angel", sub:"Scapular upward rotation", target:"Scapular upward rotation",
+          cue:"Stand with your back and head against a wall, arms in a goalpost. Slide your arms slowly up and down while your ribs stay down and your lower back stays near the wall.",
+          times:"2", sets:2, reps:"10", hold:3, repsNote:"reps",
+          scene:sceneWallAngel },
+        { id:"band-row", name:"Resistance Band Row", sub:"Light band", target:"Scapular retractors",
+          cue:"Loop a light band around your feet (seated) or anchor it at chest height. Pull the handles to your ribs, squeeze your shoulder blades, then return slowly.",
+          times:"1–2", sets:2, reps:"12", hold:2, repsNote:"reps",
+          scene:sceneBandRow },
+        { id:"prone-pressup", name:"Prone Press-Up", sub:"Thoracic extension", target:"Thoracic extension",
+          cue:"Lie face down, hands under your shoulders. Press your chest up while your hips stay down and your low back stays relaxed. Stop well before pain.",
+          times:"2", sets:2, reps:"8", hold:5, repsNote:"reps",
+          note:{ kind:"substitute", label:"Substitute",
+                 text:"If spinal extension makes symptoms worse or facet joint pain is present, use Dead Bug instead." },
+          scene:scenePressUp },
+        { id:"dead-bug", name:"Dead Bug", sub:"Neutral-spine core", target:"Deep core (anti-extension)",
+          cue:"Lie on your back with ribs down, arms up and knees bent to 90°. Slowly lower one arm overhead and the opposite leg toward the floor, then return. Keep your low back flat.",
+          times:"2", sets:2, reps:"8", hold:3, repsNote:"each side",
+          note:{ kind:"note", label:"Note",
+                 text:"Neutral-spine core option. Substitute for Prone Press-Up if facet pain is present." },
+          scene:sceneDeadBug }
+      ]
+    }
+  };
+
+  /* ======================================================================
+     4. Passcode gate
+     ====================================================================== */
+  var CODE = "3602";
+  var KEY_UNLOCK = "therapeak.rehab.unlocked";
+  var input = "";
+  var dots = [].slice.call(document.querySelectorAll(".dot"));
+  var dotsWrap = $("dots"), gateError = $("gateError"), gate = $("gate"), app = $("app");
+
+  function paintDots(){
+    dots.forEach(function(d,i){ d.classList.toggle("on", i < input.length); });
+  }
+  function showError(msg){
+    gateError.innerHTML = msg;
+    gateError.classList.add("on");
+    dotsWrap.classList.remove("shake");
+    void dotsWrap.offsetWidth;
+    dotsWrap.classList.add("shake");
+    input = ""; paintDots();
+    setTimeout(function(){ if (navigator.vibrate) navigator.vibrate(30); }, 10);
+  }
+  function unlock(){
+    try { sessionStorage.setItem(KEY_UNLOCK,"1"); } catch(e){}
+    gate.hidden = true;
+    app.hidden = false;
+    document.body.classList.remove("locked");
+    requestAnimationFrame(function(){ app.classList.add("in"); });
+    window.scrollTo(0,0);
+    startAll();
+  }
+  function press(k){
+    if (k === "del"){ input = input.slice(0,-1); paintDots(); return; }
+    if (k === "back"){ input = ""; paintDots(); return; }
+    if (input.length >= 4) return;
+    input += k; gateError.classList.remove("on"); paintDots();
+    if (input.length === 4){
+      setTimeout(function(){
+        if (input === CODE){ unlock(); }
+        else {
+          showError("That code doesn’t match. Check the card from the front desk — or call us at <a href=\"tel:+14255243602\">(425) 524-3602</a> and we’ll read it to you.");
+        }
+      }, 180);
+    }
+  }
+  $("keypad").addEventListener("click", function(e){
+    var b = e.target.closest("[data-k]");
+    if (b) press(b.dataset.k);
+  });
+  document.addEventListener("keydown", function(e){
+    if (!gate.hidden){
+      if (/^[0-9]$/.test(e.key)) press(e.key);
+      else if (e.key === "Backspace") press("del");
+      else if (e.key === "Escape") press("back");
+    }
+  });
+
+  /* ======================================================================
+     5. Cards, timers, set tracking
+     ====================================================================== */
+  var today = (function(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); })();
+  var STORE_KEY = "therapeak.rehab.sets.v1";
+  var store = { date: today, sets: {} };
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw){
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.date === today && parsed.sets) store = parsed;
+    }
+  } catch(e){}
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch(e){}
+  }
+
+  var soundOn = true;
+  try { soundOn = localStorage.getItem("therapeak.rehab.sound") !== "0"; } catch(e){}
+
+  var audioCtx = null;
+  function chime(){
+    if (!soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var now = audioCtx.currentTime;
+      [880, 1174.7].forEach(function(f,i){
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, now + i*0.14);
+        g.gain.exponentialRampToValueAtTime(0.10, now + i*0.14 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.14 + 0.34);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + i*0.14); o.stop(now + i*0.14 + 0.4);
+      });
+    } catch(e){}
+  }
+
+  var cards = [];
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setsDone(id){
+    var a = store.sets[id] || [];
+    var n = 0; for (var i=0;i<a.length;i++) if (a[i]) n++;
+    return n;
+  }
+
+  function buildCard(ex, idx){
+    var el = document.createElement("article");
+    el.className = "ex";
+    el.dataset.id = ex.id;
+
+    var dose = ""
+      + "<dl class='dose'>"
+      + "<div><dt>Times / day</dt><dd>"+ex.times+"<small>×</small></dd></div>"
+      + "<div><dt>Sets</dt><dd>"+ex.sets+"</dd></div>"
+      + "<div><dt>Reps</dt><dd>"+ex.reps+"<small> "+ex.repsNote+"</small></dd></div>"
+      + "<div><dt>Hold</dt><dd>"+ex.hold+"<small>s</small></dd></div>"
+      + "</dl>";
+
+    var noteHtml = "";
+    if (ex.note){
+      noteHtml = "<div class='note "+ex.note.kind+"'><span class='tag'>"+ex.note.label+"</span>"
+        + "<p>"+ex.note.text+"</p></div>";
+    }
+
+    var pills = "";
+    for (var s=1; s<=ex.sets; s++){
+      pills += "<button class='pill' type='button' data-set='"+(s-1)+"' aria-pressed='false' aria-label='Mark set "+s+" done'>"
+        + "<svg class='chk' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 12.5 9.5 18 20 6.5'/></svg>"
+        + "Set "+s+"</button>";
+    }
+
+    el.innerHTML = ""
+      + "<div class='ex-visual'><svg viewBox='0 0 300 200' role='img' aria-label='"
+      + ex.name.replace(/'/g,"") + " movement animation' preserveAspectRatio='xMidYMid meet'></svg>"
+      + "<span class='phase'><span class='pdot'></span><span class='ptext'>Start</span></span></div>"
+      + "<div class='ex-body'>"
+      +   "<div class='ex-top'><span class='ex-num'>"+(idx+1)+"</span><span class='ex-target'>"+ex.target+"</span></div>"
+      +   "<h3 class='ex-name'>"+ex.name+"<span class='ex-sub'>"+ex.sub+"</span></h3>"
+      +   "<p class='ex-cue'>"+ex.cue+"</p>"
+      +   noteHtml + dose
+      +   "<div class='actions'>"
+      +     "<button class='timer' type='button' aria-label='Start "+ex.hold+" second hold timer'>"
+      +       "<span class='ring'><svg viewBox='0 0 38 38' aria-hidden='true'>"
+      +         "<circle class='bgc' cx='19' cy='19' r='16.5'></circle>"
+      +         "<circle class='fgc' cx='19' cy='19' r='16.5'></circle>"
+      +       "</svg><span class='num'>"+ex.hold+"</span></span>"
+      +       "<span class='tlabel'>Hold timer<small>Tap to count "+ex.hold+"s</small></span>"
+      +     "</button>"
+      +     "<div class='sets' role='group' aria-label='Set check-off'>"+pills+"</div>"
+      +   "</div>"
+      + "</div>";
+
+    var svg = el.querySelector("svg");
+    var F = new Fig(svg);
+    var paint = ex.scene(F);
+    var el2 = el.querySelector(".ex-visual svg");
+    el2.setAttribute("viewBox","0 0 300 200");
+
+    var card = { el: el, ex: ex, paint: paint, t0: performance.now(), visible: true,
+                 phaseEl: el.querySelector(".phase"), phaseText: el.querySelector(".ptext") };
+
+    /* --- set pills --- */
+    var pillEls = [].slice.call(el.querySelectorAll(".pill"));
+    var arr = store.sets[ex.id] || [];
+    pillEls.forEach(function(p,i){
+      if (arr[i]) p.setAttribute("aria-pressed","true");
+      p.addEventListener("click", function(){
+        var on = p.getAttribute("aria-pressed") === "true";
+        p.setAttribute("aria-pressed", on ? "false" : "true");
+        var cur = store.sets[ex.id] || new Array(ex.sets).fill(false);
+        cur[i] = !on;
+        store.sets[ex.id] = cur;
+        store.date = today;
+        save(); updateCardState(card); updateProgress();
+      });
+    });
+
+    /* --- hold timer --- */
+    var timerBtn = el.querySelector(".timer");
+    var ring = el.querySelector(".fgc");
+    var numEl = el.querySelector(".num");
+    var label = timerBtn.querySelector(".tlabel");
+    var CIRC = 2*Math.PI*16.5;
+    ring.setAttribute("stroke-dasharray", CIRC);
+    var tState = { running:false, end:0, raf:0 };
+    var defaultLabel = label.innerHTML;
+
+    function stopTimer(){
+      tState.running = false;
+      cancelAnimationFrame(tState.raf);
+      timerBtn.classList.remove("running");
+      ring.setAttribute("stroke-dashoffset", 0);
+      numEl.textContent = ex.hold;
+      label.innerHTML = defaultLabel;
+      timerBtn.classList.remove("done");
+    }
+    timerBtn.addEventListener("click", function(){
+      if (tState.running){ stopTimer(); return; }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      var total = ex.hold*1000;
+      tState.running = true; tState.end = performance.now() + total;
+      timerBtn.classList.add("running"); timerBtn.classList.remove("done");
+      label.innerHTML = "Counting…<small>Breathe, stay still</small>";
+      function frame(now){
+        if (!tState.running) return;
+        var left = Math.max(0, tState.end - now);
+        var frac = left/total;
+        ring.setAttribute("stroke-dashoffset", CIRC*(1-frac));
+        numEl.textContent = Math.ceil(left/1000);
+        if (left <= 0){
+          tState.running = false;
+          timerBtn.classList.remove("running"); timerBtn.classList.add("done");
+          label.innerHTML = "Done<small>Release slowly</small>";
+          numEl.textContent = "✓";
+          chime();
+          if (navigator.vibrate) navigator.vibrate([22,40,22]);
+          setTimeout(function(){ if(!tState.running) stopTimer(); }, 3200);
+          return;
+        }
+        tState.raf = requestAnimationFrame(frame);
+      }
+      tState.raf = requestAnimationFrame(frame);
+    });
+
+    card.stopTimer = stopTimer;
+    updateCardState(card);
+    return card;
+  }
+
+  function updateCardState(card){
+    var done = setsDone(card.ex.id) >= card.ex.sets;
+    card.el.classList.toggle("done", done);
+  }
+
+  function updateProgress(){
+    var stage = Number(document.querySelector(".seg button[aria-selected='true']").dataset.stage);
+    var list = STAGES[stage].exercises;
+    var total = 0, done = 0;
+    list.forEach(function(ex){
+      total += ex.sets;
+      done += Math.min(setsDone(ex.id), ex.sets);
+    });
+    $("progFill").style.width = total ? (done/total*100).toFixed(1)+"%" : "0%";
+    $("progText").innerHTML = "<b>"+done+"</b> of "+total+" sets today";
+  }
+
+  /* ======================================================================
+     6. Stage switching + render
+     ====================================================================== */
+  var listEl = $("list");
+  var currentStage = 1;
+
+  function renderStage(stage){
+    currentStage = stage;
+    /* tear down */
+    cards.forEach(function(c){ if (c.stopTimer) c.stopTimer(); });
+    cards = [];
+    listEl.innerHTML = "";
+    var data = STAGES[stage];
+    data.exercises.forEach(function(ex, i){
+      var c = buildCard(ex, i);
+      listEl.appendChild(c.el);
+      cards.push(c);
+    });
+    $("heroKicker").textContent = data.kicker;
+    $("heroTitle").innerHTML = data.title;
+    $("heroLede").textContent = data.lede;
+    $("stageNote").textContent = data.note;
+    $("tab1").setAttribute("aria-selected", stage===1 ? "true":"false");
+    $("tab2").setAttribute("aria-selected", stage===2 ? "true":"false");
+    listEl.setAttribute("aria-labelledby", stage===1 ? "tab1":"tab2");
+    updateProgress();
+    observeCards();
+  }
+
+  document.querySelector(".seg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-stage]");
+    if (!b) return;
+    var s = Number(b.dataset.stage);
+    if (s !== currentStage) renderStage(s);
+  });
+
+  /* IntersectionObserver: only animate what is on screen */
+  var io = null;
+  if ("IntersectionObserver" in window){
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var c = cards.filter(function(x){ return x.el === en.target; })[0];
+        if (c) c.visible = en.isIntersecting;
+      });
+    }, { rootMargin: "120px 0px" });
+  }
+  function observeCards(){
+    if (io){ cards.forEach(function(c){ io.observe(c.el); }); }
+  }
+
+  /* ======================================================================
+     7. Master animation loop
+     ====================================================================== */
+  var t0 = performance.now();
+  function phaseOf(now, holdSec, offset){
+    var LEAD = 800, MOVE = 1900, RETURN = 2100, REST = 1100;
+    var HOLD = Math.min(holdSec*1000, 12000);
+    var total = LEAD + MOVE + HOLD + RETURN + REST;
+    var t = (now - t0 + offset) % total;
+    if (t < LEAD) return { p:0, phase:"start", frac:0 };
+    t -= LEAD;
+    if (t < MOVE) return { p:ease(t/MOVE), phase:"move", frac:t/MOVE };
+    t -= MOVE;
+    if (t < HOLD) return { p:1, phase:"hold", frac:t/HOLD };
+    t -= HOLD;
+    if (t < RETURN) return { p:1-ease(t/RETURN), phase:"back", frac:t/RETURN };
+    return { p:0, phase:"rest", frac:0 };
+  }
+
+  var LABELS = { start:"Start", move:"Move slowly", hold:"Hold", back:"Release", rest:"Rest" };
+
+  function frame(now){
+    for (var i=0;i<cards.length;i++){
+      var c = cards[i];
+      if (!c.visible) continue;
+      var ph = phaseOf(now, c.ex.hold, i*420);
+      c.paint(reduced ? 1 : ph.p);
+      var lbl = LABELS[ph.phase];
+      if (ph.phase === "hold"){
+        var left = Math.ceil(c.ex.hold * (1 - (ph.frac||0)));
+        c.phaseText.textContent = "Hold " + Math.max(1,left) + "s";
+        c.phaseEl.classList.add("hold");
+      } else {
+        c.phaseText.textContent = lbl;
+        c.phaseEl.classList.remove("hold");
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function startAll(){
+    if (!cards.length) return;
+    requestAnimationFrame(frame);
+  }
+
+  /* ======================================================================
+     8. Chrome buttons
+     ====================================================================== */
+  $("soundBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.setAttribute("aria-pressed", soundOn ? "true":"off");
+    this.setAttribute("aria-label", soundOn ? "Timer sound on":"Timer sound off");
+    try { localStorage.setItem("therapeak.rehab.sound", soundOn ? "1":"0"); } catch(e){}
+    if (soundOn) chime();
+  });
+  if (!soundOn){
+    var sb = $("soundBtn");
+    sb.setAttribute("aria-pressed","false");
+    sb.setAttribute("aria-label","Timer sound off");
+  }
+  $("lockBtn").addEventListener("click", function(){
+    try { sessionStorage.removeItem(KEY_UNLOCK); } catch(e){}
+    location.reload();
+  });
+
+  /* ======================================================================
+     9. Boot
+     ====================================================================== */
+  var unlocked = false;
+  try { unlocked = sessionStorage.getItem(KEY_UNLOCK) === "1"; } catch(e){}
+  if (unlocked){
+    gate.hidden = true; app.hidden = false;
+    document.body.classList.remove("locked");
+    app.classList.add("in");
+  }
+  renderStage(1);
+  if (unlocked) startAll();
+  paintDots();
+})();
+</script>
+</body>
+</html>
