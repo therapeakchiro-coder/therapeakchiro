@@ -204,8 +204,16 @@ img,svg{max-width:100%}
   transition:border-color .3s ease,box-shadow .3s ease;
 }
 .ex.done{border-color:#c3ddd3;box-shadow:0 2px 6px rgba(18,115,106,.06),0 18px 34px -26px rgba(18,115,106,.5)}
-.ex-visual{position:relative;background:linear-gradient(178deg,#f7faf8 0%,#eef5f2 100%);border-bottom:1px solid #e8efea}
-.ex-visual svg{display:block;width:100%;height:auto}
+.ex-visual{position:relative;background:#fff;border-bottom:1px solid #eef1ee}
+/* padding-top box = 5:4 frame; works on older iOS Safari too */
+.ex-visual .frames{position:relative;display:block;width:100%;height:0;padding-top:80%;overflow:hidden;background:#fff}
+.ex-visual .frames img{
+  position:absolute;left:0;top:0;width:100%;height:100%;display:block;
+  object-fit:contain;object-position:center;opacity:0;
+  -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
+}
+.ex-visual .frames .f-start{opacity:1}
+.ex-visual .frames img.f-hold{will-change:opacity}
 .phase{
   position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
   padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.86);
@@ -468,429 +476,8 @@ img,svg{max-width:100%}
   /* ======================================================================
      0. Utilities
      ====================================================================== */
-  var NS = "http://www.w3.org/2000/svg";
-  function lerp(a,b,t){ return a + (b-a)*t; }
   function ease(t){ return t*t*(3-2*t); }
-  function P(x,y){ return {x:x, y:y}; }
   function $(id){ return document.getElementById(id); }
-
-  /* ======================================================================
-     1. Tiny SVG figure toolkit
-     ====================================================================== */
-  function Fig(svg){ this.svg = svg; this.m = {}; }
-  Fig.prototype.add = function(key, tag, attrs){
-    var e = document.createElementNS(NS, tag);
-    for (var k in attrs){ e.setAttribute(k, attrs[k]); }
-    this.svg.appendChild(e); this.m[key] = e; return e;
-  };
-  Fig.prototype.rect = function(key,x,y,w,h,fill,r){
-    return this.add(key,"rect",{x:x,y:y,width:w,height:h,fill:fill,rx:r||0});
-  };
-  Fig.prototype.ellipse = function(key,cx,cy,rx,ry,fill,op){
-    return this.add(key,"ellipse",{cx:cx,cy:cy,rx:rx,ry:ry,fill:fill,opacity:(op===undefined?1:op)});
-  };
-  Fig.prototype.circle = function(key,cx,cy,r,fill,extra){
-    var a = {cx:cx,cy:cy,r:r,fill:fill};
-    if (extra) for (var k in extra) a[k] = extra[k];
-    return this.add(key,"circle",a);
-  };
-  Fig.prototype.line = function(key,c,w,op){
-    return this.add(key,"line",{stroke:c,"stroke-width":w,"stroke-linecap":"round",
-      opacity:(op===undefined?1:op)});
-  };
-  Fig.prototype.path = function(key,stroke,w,op,fill){
-    return this.add(key,"path",{fill:fill||"none",stroke:stroke||"none","stroke-width":w||0,
-      "stroke-linecap":"round","stroke-linejoin":"round",opacity:(op===undefined?1:op)});
-  };
-  Fig.prototype.ln = function(key,a,b){
-    var e=this.m[key]; e.setAttribute("x1",a.x); e.setAttribute("y1",a.y);
-    e.setAttribute("x2",b.x); e.setAttribute("y2",b.y);
-  };
-  Fig.prototype.d = function(key,d){ this.m[key].setAttribute("d",d); };
-  Fig.prototype.at = function(key,a){ var e=this.m[key]; e.setAttribute("cx",a.x); e.setAttribute("cy",a.y); };
-  Fig.prototype.tr = function(key,x,y){ this.m[key].setAttribute("transform","translate("+x+","+y+")"); };
-  Fig.prototype.op = function(key,v){ this.m[key].setAttribute("opacity",v); };
-
-  function arrow(F,key,x1,y1,x2,y2,color,w){
-    var ang = Math.atan2(y2-y1, x2-x1), a = 8.5;
-    var hx = x2-Math.cos(ang)*a, hy = y2-Math.sin(ang)*a;
-    var s = a*0.55;
-    F.path(key, color||"#12736a", w||2.2, 0.8);
-    F.d(key, "M"+x1+" "+y1+" L"+x2+" "+y2+
-      " M"+(hx+Math.sin(ang)*s)+" "+(hy-Math.cos(ang)*s)+" L"+x2+" "+y2+
-      " L"+(hx-Math.sin(ang)*s)+" "+(hy+Math.cos(ang)*s));
-  }
-
-  var SKIN="#efc8a7", SKIN_F="#dcae8d", TOPC="#1a9b94", TOP_F="#127a74",
-      PANT="#3b4751", PANT_F="#323d46", HAIR="#2e3034", MATC="#b9d3d7",
-      BANDC="#bd8b3f", WALL="#eef4ef";
-
-  function mat(F,y){
-    F.rect("mat",14,y,272,9,MATC,9).setAttribute("data-bg","1");
-    F.ellipse("shadow",150,y+9,132,4,"rgba(16,34,46,.055)").setAttribute("data-bg","1");
-  }
-
-  /* ======================================================================
-     2. Exercise scenes — each returns paint(progress 0..1)
-     ====================================================================== */
-
-  /* Common: head + hair, facing dir (+1 = right, -1 = left) ------------ */
-  function putHead(F, h, dir){
-    F.at("head", h);
-    F.at("hair", P(h.x - 2.4*dir, h.y - 3.4));
-  }
-
-  /* ------------------------------------------------------------------
-     Figure style: clinical line pictogram.
-     INK = body, TEAL = the part that moves, FAINT = far-side limbs.
-     ------------------------------------------------------------------ */
-  var INK="#2c4650", INK_F="#7d949b", ACC="#12736a", HEADF="#ffffff";
-
-  function polyD(pts){
-    var d = "M"+pts[0].x+" "+pts[0].y;
-    for (var i=1;i<pts.length;i++) d += " L"+pts[i].x.toFixed(1)+" "+pts[i].y.toFixed(1);
-    return d;
-  }
-  function limb(F,key,d,color,w,op){
-    F.path(key,color,w,op===undefined?1:op);
-    F.d(key, d);
-  }
-  function headAt(F,c,r){
-    F.at("head",c);
-    if (r) F.m.head.setAttribute("r",r);
-    F.at("eye",P(c.x + r*0.38, c.y - r*0.12));
-  }
-
-  /* --- 1. Chin tuck (seated, side view) ------------------------------- */
-  function sceneChinTuck(F){
-    mat(F,171);
-    limb(F,"chair","M78 171 L78 99 M74 147 L142 147 M142 147 L142 168",'#c9c2b0',3.4);
-    F.line("thigh",INK,5); F.line("shin",INK,5); F.line("foot",INK,5);
-    F.path("spine",INK,6,1);
-    F.line("shoulder",INK,4.4);
-    F.path("arm",INK,4.8);
-    F.path("armFar",INK_F,4.4,.45);
-    F.circle("head",0,0,11,HEADF,{stroke:INK,"stroke-width":4.4});
-    F.circle("eye",0,0,1.7,INK);
-    F.circle("ghost",0,0,11.5,"none",{stroke:ACC,"stroke-width":1.3,
-      "stroke-dasharray":"3 4.5",opacity:.5});
-    arrow(F,"arr",156,56,128,56,ACC,2.2);
-
-    return function(p){
-      var hip=P(98,146), knee=P(144,144), ankle=P(148,170), toe=P(162,170);
-      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
-      var neckTop=P(lerp(108,99,p), 84);
-      var head=P(lerp(117,106,p), 78);
-      F.d("spine","M98 146 L104 104 L"+neckTop.x+" "+neckTop.y);
-      F.ln("shoulder",P(96,103),P(114,101));
-      F.d("arm","M106 106 L94 124 L104 140");
-      F.d("armFar","M100 107 L90 125 L100 141");
-      headAt(F, head, 11);
-      F.at("ghost",P(117,78));
-      F.op("arr", .18+.62*p);
-    };
-  }
-
-  /* --- 2. Cervical isometrics, 4-way (front close-up) ----------------- */
-  function sceneCervIso(F){
-    F.rect("wall",16,12,268,160,"#f2f7f2",14).setAttribute("data-bg","1");
-    F.line("spine",INK,6);
-    F.line("shoulders",INK,6);
-    F.line("armL",INK,4.8);
-    F.path("armR",INK,4.8);
-    F.circle("head",0,0,18,HEADF,{stroke:INK,"stroke-width":4.6});
-    F.circle("eye",0,0,2.2,INK);
-    arrow(F,"aU",150,36,150,52,ACC,2.2);
-    arrow(F,"aD",150,124,150,138,ACC,2.2);
-    arrow(F,"aL",106,80,124,80,ACC,2.2);
-    arrow(F,"aR",194,80,176,80,ACC,2.2);
-
-    return function(p){
-      F.ln("spine",P(150,96),P(150,130));
-      F.ln("shoulders",P(112,130),P(188,130));
-      F.ln("armL",P(112,130),P(104,158));
-      var press = 2.6*Math.sin(p*Math.PI);
-      F.d("armR","M188 130 L212 112 L"+(168-press)+" 96");
-      headAt(F, P(150,80-press*0.7), 18);
-      F.op("aU",.5); F.op("aD",.5); F.op("aL",.5); F.op("aR",.5);
-    };
-  }
-
-  /* --- 3. Shoulder blade squeeze (back close-up) ---------------------- */
-  function sceneScap(F){
-    F.line("spine",INK,6);
-    F.line("shoulders",INK,6);
-    F.line("armL",INK,4.8); F.line("armR",INK,4.8);
-    F.circle("head",0,0,17,HEADF,{stroke:INK,"stroke-width":4.6});
-    F.path("hair",INK,4.4,1);
-    F.path("scapL",ACC,3.6,.85);
-    F.path("scapR",ACC,3.6,.85);
-    arrow(F,"aL",104,116,126,116,ACC,2.2);
-    arrow(F,"aR",196,116,174,116,ACC,2.2);
-
-    return function(p){
-      F.ln("spine",P(150,102),P(150,140));
-      F.ln("shoulders",P(110,124),P(190,124));
-      F.ln("armL",P(110,124),P(102,156));
-      F.ln("armR",P(190,124),P(198,156));
-      F.at("head",P(150,86)); F.m.head.setAttribute("r",17);
-      F.d("hair","M135 82 A17 17 0 0 1 165 82");
-      var cx=lerp(133,141,p), cxr=lerp(167,159,p);
-      F.d("scapL","M"+cx+" 104 Q"+(cx-8)+" 116 "+cx+" 132");
-      F.d("scapR","M"+cxr+" 104 Q"+(cxr+8)+" 116 "+cxr+" 132");
-      F.op("aL", .22+.55*p); F.op("aR", .22+.55*p);
-    };
-  }
-
-  /* --- 4. Pelvic tilt (supine, knees bent) ---------------------------- */
-  function scenePelvic(F){
-    mat(F,171);
-    F.path("spine",INK,6,1);
-    F.line("arm",INK,4.6);
-    F.line("far",INK_F,4.4,.4);
-    F.line("thigh",INK,5); F.line("shin",INK,5); F.line("foot",INK,5);
-    F.circle("head",0,0,10,HEADF,{stroke:INK,"stroke-width":4.2});
-    F.circle("eye",0,0,1.6,INK);
-    arrow(F,"a",110,112,110,128,ACC,2.2);
-
-    return function(p){
-      var head=P(46,153), sh=P(58,155), hip=P(144,158);
-      var knee=P(180,120), ankle=P(184,168), toe=P(198,168);
-      F.ln("far",P(hip.x-3,hip.y+2),P(knee.x-4,knee.y+1));
-      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
-      var ctlY = lerp(143,161,p);
-      F.d("spine","M"+sh.x+" "+sh.y+" Q104 "+ctlY+" "+hip.x+" "+hip.y);
-      F.ln("arm",P(62,150),P(90,164));
-      headAt(F, head, 10);
-      F.op("a", .18+.6*p);
-    };
-  }
-
-  /* --- 5. Cat–Cow (quadruped, facing left) --------------------------- */
-  function sceneCatCow(F){
-    mat(F,171);
-    F.path("far","#9db0b5",4.4,.4);
-    F.path("spine",INK,6,1);
-    F.path("spine2",INK,6,1);
-    F.line("arm",INK,4.8); F.line("leg",INK,5); F.line("foot",INK,4.6);
-    F.circle("head",0,0,10,HEADF,{stroke:INK,"stroke-width":4.2});
-    F.circle("eye",0,0,1.6,INK);
-    arrow(F,"aUp",150,80,150,62,ACC,2);
-    arrow(F,"aDn",150,80,150,98,ACC,2);
-
-    return function(p){
-      var sh=P(102,116), hip=P(176,118);
-      F.ln("arm",P(102,116),P(92,168)); F.ln("foot",P(92,168),P(103,169));
-      F.ln("leg",hip,P(188,168)); F.ln("foot",P(188,168),P(199,169));
-      var bulge = lerp(15, -24, p);
-      var ctl = P((sh.x+hip.x)/2, (sh.y+hip.y)/2 + bulge);
-      F.d("spine","M"+hip.x+" "+hip.y+" Q"+ctl.x+" "+ctl.y+" "+sh.x+" "+sh.y);
-      F.d("far","M110 116 L102 166 M168 118 L180 166");
-      var neckTop=P(sh.x-10, sh.y-10+(p*3));
-      F.d("spine2","M"+sh.x+" "+sh.y+" L"+neckTop.x+" "+neckTop.y);
-      headAt(F, P(neckTop.x-8, neckTop.y-1 + (p*8)), 10);
-      F.op("aUp", .12+.7*p); F.op("aDn", .8-.7*p);
-    };
-  }
-
-  /* --- 6. Bird–Dog (quadruped, facing left) -------------------------- */
-  function sceneBirdDog(F){
-    mat(F,171);
-    limb(F,"armFar","M114 116 L106 166",INK_F,4.4,.38);
-    limb(F,"legFar","M166 118 L176 166",INK_F,4.4,.38);
-    F.path("spine",INK,6,1);
-    F.path("spine2",INK,6,1);
-    F.path("arm",INK,4.8); F.path("leg",INK,5); F.line("foot",INK,4.6);
-    F.circle("head",0,0,10,HEADF,{stroke:INK,"stroke-width":4.2});
-    F.circle("eye",0,0,1.6,INK);
-    F.line("cue",ACC,1.5,.4);
-
-    return function(p){
-      var sh=P(106,116), hip=P(174,118);
-      var elb=P(lerp(98,80,p), lerp(142,116,p));
-      var hand=P(lerp(94,52,p), lerp(166,112,p));
-      F.d("arm","M"+sh.x+" "+sh.y+" L"+elb.x+" "+elb.y+" L"+hand.x+" "+hand.y);
-      var knee=P(lerp(182,198,p), lerp(144,120,p));
-      var ankle=P(lerp(186,234,p), lerp(166,118,p));
-      F.d("leg","M"+hip.x+" "+hip.y+" L"+knee.x+" "+knee.y+" L"+ankle.x+" "+ankle.y);
-      F.ln("foot",ankle,P(ankle.x+9,ankle.y-4));
-      F.d("spine","M"+hip.x+" "+hip.y+" Q"+((sh.x+hip.x)/2)+" "+(sh.y-1)+" "+sh.x+" "+sh.y);
-      var neckTop=P(sh.x-9,sh.y-9);
-      F.d("spine2","M"+sh.x+" "+sh.y+" L"+neckTop.x+" "+neckTop.y);
-      headAt(F, P(neckTop.x-8, neckTop.y-1), 10);
-      F.d("cue","M"+(sh.x+4)+" "+(sh.y-17)+" L"+(hip.x-4)+" "+(hip.y-17));
-      F.op("cue", .4*(1-p*.8));
-    };
-  }
-
-  /* --- 7. Glute bridge (supine) -------------------------------------- */
-  function sceneBridge(F){
-    mat(F,171);
-    F.path("spine",INK,6,1);
-    F.line("arm",INK,4.6);
-    F.line("far",INK_F,4.4,.4);
-    F.line("thigh",INK,5); F.line("shin",INK,5); F.line("foot",INK,5);
-    F.circle("head",0,0,10,HEADF,{stroke:INK,"stroke-width":4.2});
-    F.circle("eye",0,0,1.6,INK);
-    arrow(F,"a",146,88,146,106,ACC,2.2);
-
-    return function(p){
-      var head=P(46,153), sh=P(60,155);
-      var hip=P(144, lerp(157,124,p));
-      var knee=P(lerp(176,187,p), lerp(127,125,p));
-      var ankle=P(192,168), toe=P(206,168);
-      F.ln("far",P(hip.x-3,hip.y+2),P(knee.x-4,knee.y+1));
-      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
-      F.d("spine","M"+hip.x+" "+hip.y+" Q106 "+lerp(146,144,p)+" "+sh.x+" "+sh.y);
-      F.ln("arm",P(62,150),P(90,164));
-      headAt(F, head, 10);
-      F.op("a", .16+.6*p);
-    };
-  }
-
-  /* --- 8. Wall angel (front view, standing) --------------------------- */
-  function sceneWallAngel(F){
-    F.rect("wall",16,12,268,160,"#f2f7f2",14).setAttribute("data-bg","1");
-    limb(F,"seam","M104 12 L104 172 M196 12 L196 172","#e3ece5",1.3);
-    mat(F,171);
-    F.line("spine",INK,6);
-    F.path("armU1",ACC,4.8); F.path("armU2",ACC,4.8);
-    F.path("armF1",ACC,4.8); F.path("armF2",ACC,4.8);
-    F.path("legL",INK,5); F.path("legR",INK,5);
-    F.circle("head",0,0,12,HEADF,{stroke:INK,"stroke-width":4.4});
-    F.circle("eye",0,0,1.8,INK);
-    arrow(F,"aUp",108,40,108,22,ACC,2.2);
-    arrow(F,"aUp2",192,40,192,22,ACC,2.2);
-
-    return function(p){
-      F.ln("spine",P(150,66),P(150,120));
-      F.d("legL","M142 120 L138 146 L132 170");
-      F.d("legR","M158 120 L162 146 L170 170");
-      var ex=lerp(104,114,p), ey=lerp(78,52,p);
-      var wx=lerp(102,124,p), wy=lerp(50,26,p);
-      F.d("armU1","M150 74 L"+ex+" "+ey);
-      F.d("armF1","M"+ex+" "+ey+" L"+wx+" "+wy);
-      F.d("armU2","M150 74 L"+(300-ex)+" "+ey);
-      F.d("armF2","M"+(300-ex)+" "+ey+" L"+(300-wx)+" "+wy);
-      headAt(F, P(150,50), 12);
-      F.op("aUp", .14+.55*p); F.op("aUp2", .14+.55*p);
-    };
-  }
-
-  /* --- 9. Resistance band row (seated, side view) -------------------- */
-  function sceneBandRow(F){
-    mat(F,171);
-    limb(F,"chair","M76 171 L76 99 M72 147 L140 147 M140 147 L140 168",'#c9c2b0',3.4);
-    F.line("thigh",INK,5); F.line("shin",INK,5); F.line("foot",INK,5);
-    F.line("band",BANDC,3.4,.95);
-    F.path("spine",INK,6,1);
-    F.line("shoulder",INK,4.4);
-    F.path("arm",ACC,4.8);
-    F.line("armFar",INK_F,4.4,.4);
-    F.circle("head",0,0,11,HEADF,{stroke:INK,"stroke-width":4.4});
-    F.circle("eye",0,0,1.7,INK);
-    arrow(F,"a",188,84,152,96,ACC,2.1);
-
-    return function(p){
-      var hip=P(100,146), knee=P(142,144), ankle=P(148,170), toe=P(163,170);
-      F.ln("thigh",hip,knee); F.ln("shin",knee,ankle); F.ln("foot",ankle,toe);
-      F.d("spine","M100 146 L106 104 L116 88");
-      F.ln("shoulder",P(98,103),P(116,101));
-      var elb=P(lerp(140,92,p), lerp(110,124,p));
-      var hand=P(lerp(166,114,p), lerp(106,118,p));
-      F.d("arm","M108 106 L"+elb.x+" "+elb.y+" L"+hand.x+" "+hand.y);
-      F.ln("armFar",P(102,107),P(lerp(132,96,p),lerp(114,127,p)));
-      headAt(F, P(122,80), 11);
-      var anchor=P(156,168);
-      var len = Math.hypot(hand.x-anchor.x, hand.y-anchor.y);
-      var sag = Math.max(0,(len-50))*0.5;
-      F.d("band","M"+hand.x+" "+hand.y+" Q"+((hand.x+anchor.x)/2-7)+" "+((hand.y+anchor.y)/2+sag)+" "+anchor.x+" "+anchor.y);
-      F.op("a", .1+.5*p);
-    };
-  }
-
-  /* --- 10. Prone press-up (prone, side view) ------------------------- */
-  function scenePressUp(F){
-    mat(F,171);
-    F.line("far",INK_F,4.4,.4);
-    F.line("thigh",INK,5); F.line("shin",INK,5); F.line("foot",INK,5);
-    F.path("spine",INK,6,1);
-    F.path("spine2",INK,6,1);
-    F.path("arm",ACC,4.8);
-    F.circle("head",0,0,10.4,HEADF,{stroke:INK,"stroke-width":4.2});
-    F.circle("eye",0,0,1.6,INK);
-    arrow(F,"aHip",158,138,158,154,ACC,2.1);
-
-    return function(p){
-      var hip=P(158,164);
-      F.ln("far",P(158,163),P(196,167));
-      F.ln("thigh",hip,P(198,169)); F.ln("shin",P(198,169),P(236,170)); F.ln("foot",P(236,170),P(248,168));
-      var sh=P(lerp(96,114,p), lerp(162,128,p));
-      F.d("spine","M"+hip.x+" "+hip.y+" Q"+lerp(128,124,p)+" "+lerp(165,152,p)+" "+sh.x+" "+sh.y);
-      var head=P(lerp(72,96,p), lerp(156,104,p));
-      F.d("spine2","M"+sh.x+" "+sh.y+" L"+(head.x+4)+" "+(head.y+8));
-      headAt(F, head, 10.4);
-      var elb=P(lerp(76,124,p), lerp(146,148,p));
-      var hand=P(lerp(88,94,p), lerp(168,170,p));
-      F.d("arm","M"+sh.x+" "+sh.y+" L"+elb.x+" "+elb.y+" L"+hand.x+" "+hand.y);
-      F.op("aHip", .14+.55*p);
-    };
-  }
-
-  /* --- 11. Dead bug (supine, side view) ------------------------------ */
-  function sceneDeadBug(F){
-    mat(F,171);
-    F.path("spine",INK,6,1);
-    F.path("arm",ACC,4.8); F.path("arm2",INK,4.6);
-    F.path("thigh",ACC,5); F.path("shin",ACC,4.8); F.line("foot",ACC,4.6);
-    F.line("thigh2",INK_F,4.6,.45);
-    F.circle("head",0,0,10,HEADF,{stroke:INK,"stroke-width":4.2});
-    F.circle("eye",0,0,1.6,INK);
-    F.line("flat",ACC,1.5,.45);
-
-    return function(p){
-      var head=P(44,153), sh=P(58,155), hip=P(142,158);
-      F.d("spine","M"+hip.x+" "+hip.y+" Q102 156 "+sh.x+" "+sh.y);
-      headAt(F, head, 10);
-      F.ln("thigh2",P(hip.x-3,hip.y+1),P(174,132));
-      var elb=P(lerp(64,50,p), lerp(134,148,p));
-      var hand=P(lerp(62,32,p), lerp(112,146,p));
-      F.d("arm","M64 154 L"+elb.x+" "+elb.y+" L"+hand.x+" "+hand.y);
-      F.d("arm2","M64 154 L66 130");
-      var knee=P(lerp(178,194,p), lerp(132,146,p));
-      var ankle=P(lerp(210,246,p), lerp(130,162,p));
-      F.d("thigh","M"+hip.x+" "+hip.y+" L"+knee.x+" "+knee.y);
-      F.d("shin","M"+knee.x+" "+knee.y+" L"+ankle.x+" "+ankle.y);
-      F.ln("foot",ankle,P(ankle.x+9,ankle.y-3));
-      F.ln("flat",P(72,165),P(134,166));
-      F.op("flat", .12+.4*p);
-    };
-  }
-
-  /* Auto-frame: fit the viewBox to what the figure actually occupies ----- */
-  function fitView(card, svg){
-    var pad = 9, x0=1e9, y0=1e9, x1=-1e9, y1=-1e9;
-    function scan(){
-      for (var i=0;i<svg.children.length;i++){
-        var e = svg.children[i];
-        if (e.getAttribute("data-bg")) continue;
-        var b;
-        try { b = e.getBBox(); } catch(err){ continue; }
-        if (!b || (!b.width && !b.height)) continue;
-        if (b.x < x0) x0 = b.x; if (b.y < y0) y0 = b.y;
-        if (b.x+b.width > x1) x1 = b.x+b.width;
-        if (b.y+b.height > y1) y1 = b.y+b.height;
-      }
-    }
-    card.paint(0); scan();
-    card.paint(1); scan();
-    if (x1 <= x0 || y1 <= y0) return;
-    x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
-    var w = x1-x0, h = y1-y0, target = 300/190;
-    if (w/h < target){ var nw = h*target; x0 -= (nw-w)/2; w = nw; }
-    else { var nh = w/target; y0 -= (nh-h)/2; h = nh; }
-    svg.setAttribute("viewBox", [x0.toFixed(1),y0.toFixed(1),w.toFixed(1),h.toFixed(1)].join(" "));
-  }
 
   /* ======================================================================
      3. Program data (matches work/mva/build_charts.py exactly)
@@ -905,23 +492,23 @@ img,svg{max-width:100%}
         { id:"chin-tuck", name:"Chin Tuck", sub:"Deep neck flexor", target:"Cervical deep flexors",
           cue:"Lie on your back or sit tall. Slide your chin straight back to make a gentle “double chin” — eyes stay level and your neck stays long. No tipping the head.",
           times:"3", sets:2, reps:"10", hold:10, repsNote:"reps",
-          scene:sceneChinTuck },
+          img:"chin-tuck" },
         { id:"cervical-iso", name:"Cervical Isometrics", sub:"4 directions", target:"Cervical stabilizers",
           cue:"Sit tall. Put your palm on your forehead, then each side of your head, then the back of your head. Push gently — about 20–30% effort — while your head does not move.",
           times:"2", sets:1, reps:"5", hold:5, repsNote:"each direction",
-          scene:sceneCervIso },
+          img:"cervical-iso" },
         { id:"scap-squeeze", name:"Shoulder Blade Squeeze", sub:"Scapular retraction", target:"Mid & lower trapezius",
           cue:"Sit or stand tall. Draw your shoulder blades down and back toward your spine without shrugging. Your chest opens and your chin stays level.",
           times:"3", sets:2, reps:"10", hold:10, repsNote:"reps",
-          scene:sceneScap },
+          img:"scap-squeeze" },
         { id:"pelvic-tilt", name:"Pelvic Tilt", sub:"Lumbar control", target:"Lumbar / core control",
           cue:"Lie on your back, knees bent, feet flat. Gently flatten your lower back into the mat by tightening your belly. Keep breathing normally.",
           times:"2", sets:2, reps:"10", hold:5, repsNote:"reps",
-          scene:scenePelvic },
+          img:"pelvic-tilt" },
         { id:"cat-cow", name:"Cat–Cow", sub:"Spinal mobility", target:"Thoracolumbar mobility",
           cue:"On hands and knees. Slowly round your back and tuck your chin, then gently arch and lift your tailbone. Stay inside a comfortable range.",
           times:"2", sets:2, reps:"10", hold:3, repsNote:"each end",
-          scene:sceneCatCow }
+          img:"cat-cow" }
       ]
     },
     2: {
@@ -933,31 +520,31 @@ img,svg{max-width:100%}
         { id:"bird-dog", name:"Bird–Dog", sub:"Trunk control", target:"Trunk & multifidus",
           cue:"On hands and knees, reach one arm forward and the opposite leg back at hip height. Keep your back flat and hips level — do not let the low back sag.",
           times:"2", sets:2, reps:"8", hold:5, repsNote:"each side",
-          scene:sceneBirdDog },
+          img:"bird-dog" },
         { id:"glute-bridge", name:"Glute Bridge", sub:"Hip extension", target:"Gluteals & core",
           cue:"On your back, knees bent, feet flat. Squeeze your glutes and lift your hips until knees, hips and shoulders form a straight line. Lower slowly.",
           times:"2", sets:2, reps:"12", hold:2, repsNote:"reps",
-          scene:sceneBridge },
+          img:"glute-bridge" },
         { id:"wall-angel", name:"Wall Angel", sub:"Scapular upward rotation", target:"Scapular upward rotation",
           cue:"Stand with your back and head against a wall, arms in a goalpost. Slide your arms slowly up and down while your ribs stay down and your lower back stays near the wall.",
           times:"2", sets:2, reps:"10", hold:3, repsNote:"reps",
-          scene:sceneWallAngel },
+          img:"wall-angel" },
         { id:"band-row", name:"Resistance Band Row", sub:"Light band", target:"Scapular retractors",
           cue:"Loop a light band around your feet (seated) or anchor it at chest height. Pull the handles to your ribs, squeeze your shoulder blades, then return slowly.",
           times:"1–2", sets:2, reps:"12", hold:2, repsNote:"reps",
-          scene:sceneBandRow },
+          img:"band-row" },
         { id:"prone-pressup", name:"Prone Press-Up", sub:"Thoracic extension", target:"Thoracic extension",
           cue:"Lie face down, hands under your shoulders. Press your chest up while your hips stay down and your low back stays relaxed. Stop well before pain.",
           times:"2", sets:2, reps:"8", hold:5, repsNote:"reps",
           note:{ kind:"substitute", label:"Substitute",
                  text:"If spinal extension makes symptoms worse or facet joint pain is present, use Dead Bug instead." },
-          scene:scenePressUp },
+          img:"prone-pressup" },
         { id:"dead-bug", name:"Dead Bug", sub:"Neutral-spine core", target:"Deep core (anti-extension)",
           cue:"Lie on your back with ribs down, arms up and knees bent to 90°. Slowly lower one arm overhead and the opposite leg toward the floor, then return. Keep your low back flat.",
           times:"2", sets:2, reps:"8", hold:3, repsNote:"each side",
           note:{ kind:"note", label:"Note",
                  text:"Neutral-spine core option. Substitute for Prone Press-Up if facet pain is present." },
-          scene:sceneDeadBug }
+          img:"dead-bug" }
       ]
     }
   };
@@ -1092,8 +679,11 @@ img,svg{max-width:100%}
     }
 
     el.innerHTML = ""
-      + "<div class='ex-visual'><svg viewBox='0 0 300 200' role='img' aria-label='"
-      + ex.name.replace(/'/g,"") + " movement animation' preserveAspectRatio='xMidYMid meet'></svg>"
+      + "<div class='ex-visual'><div class='frames' role='img' aria-label='"
+      + ex.name.replace(/'/g,"") + ": start position and hold position'>"
+      +   "<img class='f-start' src='assets/rehab/"+ex.img+"-start.webp' alt='' width='1080' height='864' decoding='async' loading='lazy'>"
+      +   "<img class='f-hold' src='assets/rehab/"+ex.img+"-hold.webp' alt='' width='1080' height='864' decoding='async' loading='lazy'>"
+      + "</div>"
       + "<span class='phase'><span class='pdot'></span><span class='ptext'>Start</span></span></div>"
       + "<div class='ex-body'>"
       +   "<div class='ex-top'><span class='ex-num'>"+(idx+1)+"</span><span class='ex-target'>"+ex.target+"</span></div>"
@@ -1112,13 +702,18 @@ img,svg{max-width:100%}
       +   "</div>"
       + "</div>";
 
-    var svg = el.querySelector("svg");
-    var F = new Fig(svg);
-    var paint;
-    try { paint = ex.scene(F); }
-    catch (err) { paint = function(){}; if (window.console) console.error("rehab figure:", ex.id, err); }
-    var el2 = el.querySelector(".ex-visual svg");
-    el2.setAttribute("viewBox", ex.vb || "0 0 300 200");
+    /* Two illustrations of the same patient-mannequin: start (under) and hold (over).
+       paint(0..1) dissolves one into the other, in step with the phase clock. */
+    var imgHold = el.querySelector(".f-hold");
+    var imgStart = el.querySelector(".f-start");
+    var paint = function(p){
+      /* Dissolve finishes inside the first part of the slow move, so the two
+         poses overlap only briefly, then the hold frame settles and stays. */
+      var q = p <= 0 ? 0 : (p >= 1 ? 1 : ease(Math.min(1, p / 0.7)));
+      imgHold.style.opacity = q;
+    };
+    paint(0);
+    if (reduced) paint(1);
 
     var card = { el: el, ex: ex, paint: paint, t0: performance.now(), visible: true,
                  phaseEl: el.querySelector(".phase"), phaseText: el.querySelector(".ptext") };
@@ -1225,7 +820,6 @@ img,svg{max-width:100%}
       var c = buildCard(ex, i);
       listEl.appendChild(c.el);
       cards.push(c);
-      try { fitView(c, c.el.querySelector(".ex-visual svg")); } catch(err){}
     });
     $("heroKicker").textContent = data.kicker;
     $("heroTitle").innerHTML = data.title;
