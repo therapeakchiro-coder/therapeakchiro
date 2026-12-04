@@ -1237,7 +1237,7 @@ img,svg{max-width:100%}
       var c = buildCard(ex, i);
       listEl.appendChild(c.el);
       cards.push(c);
-      try { fitView(c, c.el.querySelector(".ex-visual svg")); } catch(err){ document.getElementById("heroKicker").textContent = "ERR: " + err.message; }
+      try { fitView(c, c.el.querySelector(".ex-visual svg")); } catch(err){ window.__fitErr = (window.__fitErr||"") + "[" + ex.id + ": " + err.message + "]"; }
     });
     $("heroKicker").textContent = data.kicker;
     $("heroTitle").innerHTML = data.title;
