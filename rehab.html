@@ -205,8 +205,11 @@ img,svg{max-width:100%}
 }
 .ex.done{border-color:#c3ddd3;box-shadow:0 2px 6px rgba(18,115,106,.06),0 18px 34px -26px rgba(18,115,106,.5)}
 .ex-visual{position:relative;background:#fff;border-bottom:1px solid #eef1ee}
-/* padding-top box = 5:4 frame; works on older iOS Safari too */
-.ex-visual .frames{position:relative;display:block;width:100%;height:0;padding-top:80%;overflow:hidden;background:#fff}
+/* 5:4 illustration frame; max-width keeps the figure sane on tablets/desktops */
+.ex-visual .frames{position:relative;display:block;width:100%;max-width:720px;margin:0 auto;aspect-ratio:5/4;overflow:hidden;background:#fff}
+@supports not (aspect-ratio: 5 / 4){
+  .ex-visual .frames{height:0;padding-top:80%;max-width:none}
+}
 .ex-visual .frames img{
   position:absolute;left:0;top:0;width:100%;height:100%;display:block;
   object-fit:contain;object-position:center;opacity:0;
