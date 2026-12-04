@@ -568,8 +568,8 @@ img,svg{max-width:100%}
     F.line("thigh",INK,5); F.line("shin",INK,5); F.line("foot",INK,5);
     F.path("spine",INK,6,1);
     F.line("shoulder",INK,4.4);
-    F.line("arm",ACC,4.8);
-    F.line("armFar",INK_F,4.4,.45);
+    F.path("arm",ACC,4.8);
+    F.path("armFar",INK_F,4.4,.45);
     F.circle("head",0,0,11,HEADF,{stroke:INK,"stroke-width":4.4});
     F.circle("eye",0,0,1.7,INK);
     F.circle("ghost",0,0,11.5,"none",{stroke:ACC,"stroke-width":1.3,
@@ -583,8 +583,8 @@ img,svg{max-width:100%}
       var head=P(lerp(117,106,p), 78);
       F.d("spine","M98 146 L104 104 L"+neckTop.x+" "+neckTop.y);
       F.ln("shoulder",P(96,103),P(114,101));
-      F.ln("arm",P(106,106),P(94,124));
-      F.ln("armFar",P(100,107),P(90,125));
+      F.d("arm","M106 106 L94 124 L104 140");
+      F.d("armFar","M100 107 L90 125 L100 141");
       headAt(F, head, 11);
       F.at("ghost",P(117,78));
       F.op("arr", .18+.62*p);
@@ -598,20 +598,20 @@ img,svg{max-width:100%}
     F.line("shoulders",INK,6);
     F.line("armL",INK,4.8);
     F.path("armR",INK,4.8);
-    F.circle("head",0,0,22,HEADF,{stroke:INK,"stroke-width":4.6});
+    F.circle("head",0,0,18,HEADF,{stroke:INK,"stroke-width":4.6});
     F.circle("eye",0,0,2.2,INK);
-    arrow(F,"aU",150,34,150,50,ACC,2.2);
+    arrow(F,"aU",150,36,150,52,ACC,2.2);
     arrow(F,"aD",150,124,150,138,ACC,2.2);
-    arrow(F,"aL",102,80,124,80,ACC,2.2);
-    arrow(F,"aR",198,80,176,80,ACC,2.2);
+    arrow(F,"aL",106,80,124,80,ACC,2.2);
+    arrow(F,"aR",194,80,176,80,ACC,2.2);
 
     return function(p){
       F.ln("spine",P(150,102),P(150,128));
       F.ln("shoulders",P(112,130),P(188,130));
       F.ln("armL",P(112,130),P(104,158));
       var press = 2.6*Math.sin(p*Math.PI);
-      F.d("armR","M188 130 L212 112 L"+(172-press)+" 86");
-      headAt(F, P(150,78-press*0.7), 22);
+      F.d("armR","M188 130 L212 112 L"+(168-press)+" 96");
+      headAt(F, P(150,80-press*0.7), 18);
       F.op("aU",.5); F.op("aD",.5); F.op("aL",.5); F.op("aR",.5);
     };
   }
@@ -621,7 +621,7 @@ img,svg{max-width:100%}
     F.line("spine",INK,6);
     F.line("shoulders",INK,6);
     F.line("armL",INK,4.8); F.line("armR",INK,4.8);
-    F.circle("head",0,0,20,HEADF,{stroke:INK,"stroke-width":4.6});
+    F.circle("head",0,0,17,HEADF,{stroke:INK,"stroke-width":4.6});
     F.path("hair",INK,4.4,1);
     F.path("scapL",ACC,3.6,.85);
     F.path("scapR",ACC,3.6,.85);
@@ -629,15 +629,15 @@ img,svg{max-width:100%}
     arrow(F,"aR",196,116,174,116,ACC,2.2);
 
     return function(p){
-      F.ln("spine",P(150,104),P(150,148));
+      F.ln("spine",P(150,102),P(150,140));
       F.ln("shoulders",P(110,124),P(190,124));
       F.ln("armL",P(110,124),P(102,156));
       F.ln("armR",P(190,124),P(198,156));
-      F.at("head",P(150,84)); F.m.head.setAttribute("r",20);
-      F.d("hair","M132 80 A20 20 0 0 1 168 80");
-      var cx=lerp(136,143,p), cxr=lerp(164,157,p);
-      F.d("scapL","M"+cx+" 108 Q"+(cx-7)+" 118 "+cx+" 132");
-      F.d("scapR","M"+cxr+" 108 Q"+(cxr+7)+" 118 "+cxr+" 132");
+      F.at("head",P(150,86)); F.m.head.setAttribute("r",17);
+      F.d("hair","M135 82 A17 17 0 0 1 165 82");
+      var cx=lerp(133,141,p), cxr=lerp(167,159,p);
+      F.d("scapL","M"+cx+" 104 Q"+(cx-8)+" 116 "+cx+" 132");
+      F.d("scapR","M"+cxr+" 104 Q"+(cxr+8)+" 116 "+cxr+" 132");
       F.op("aL", .22+.55*p); F.op("aR", .22+.55*p);
     };
   }
@@ -707,11 +707,11 @@ img,svg{max-width:100%}
 
     return function(p){
       var sh=P(106,116), hip=P(174,118);
-      var elb=P(lerp(98,74,p), lerp(142,112,p));
-      var hand=P(lerp(94,40,p), lerp(166,108,p));
+      var elb=P(lerp(98,80,p), lerp(142,116,p));
+      var hand=P(lerp(94,52,p), lerp(166,112,p));
       F.d("arm","M"+sh.x+" "+sh.y+" L"+elb.x+" "+elb.y+" L"+hand.x+" "+hand.y);
-      var knee=P(lerp(182,202,p), lerp(144,116,p));
-      var ankle=P(lerp(186,246,p), lerp(166,112,p));
+      var knee=P(lerp(182,198,p), lerp(144,120,p));
+      var ankle=P(lerp(186,234,p), lerp(166,118,p));
       F.d("leg","M"+hip.x+" "+hip.y+" L"+knee.x+" "+knee.y+" L"+ankle.x+" "+ankle.y);
       F.ln("foot",ankle,P(ankle.x+9,ankle.y-4));
       F.d("spine","M"+hip.x+" "+hip.y+" Q"+((sh.x+hip.x)/2)+" "+(sh.y-1)+" "+sh.x+" "+sh.y);
@@ -754,8 +754,8 @@ img,svg{max-width:100%}
     limb(F,"seam","M104 12 L104 172 M196 12 L196 172","#e3ece5",1.3);
     mat(F,171);
     F.line("spine",INK,6);
-    F.line("armU1",ACC,4.8); F.line("armU2",ACC,4.8);
-    F.line("armF1",ACC,4.8); F.line("armF2",ACC,4.8);
+    F.path("armU1",ACC,4.8); F.path("armU2",ACC,4.8);
+    F.path("armF1",ACC,4.8); F.path("armF2",ACC,4.8);
     F.path("legL",INK,5); F.path("legR",INK,5);
     F.circle("head",0,0,12,HEADF,{stroke:INK,"stroke-width":4.4});
     F.circle("eye",0,0,1.8,INK);
