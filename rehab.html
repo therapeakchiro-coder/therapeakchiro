@@ -213,10 +213,14 @@ img,svg{max-width:100%}
 .ex-visual .frames img{
   position:absolute;left:0;top:0;width:100%;height:100%;display:block;
   object-fit:contain;object-position:center;opacity:0;
+  transition:opacity .62s cubic-bezier(.4,0,.2,1);
   -webkit-user-select:none;user-select:none;-webkit-user-drag:none;
 }
 .ex-visual .frames .f-start{opacity:1}
 .ex-visual .frames img.f-hold{will-change:opacity}
+@media (prefers-reduced-motion: reduce){
+  .ex-visual .frames img{transition:none}
+}
 .phase{
   position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;
   padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.86);
@@ -710,10 +714,9 @@ img,svg{max-width:100%}
     var imgHold = el.querySelector(".f-hold");
     var imgStart = el.querySelector(".f-start");
     var paint = function(p){
-      /* Dissolve finishes inside the first part of the slow move, so the two
-         poses overlap only briefly, then the hold frame settles and stays. */
-      var q = p <= 0 ? 0 : (p >= 1 ? 1 : ease(Math.min(1, p / 0.7)));
-      imgHold.style.opacity = q;
+      /* Halfway through the slow move the two illustrations trade places with a
+         short dissolve, so the pose changes once per beat instead of ghosts. */
+      imgHold.style.opacity = p >= 0.5 ? 1 : 0;
     };
     paint(0);
     if (reduced) paint(1);
