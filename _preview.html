@@ -9,6 +9,8 @@
 <body><iframe id="f"></iframe>
 <script>
   var v = location.search.replace(/[^0-9a-z]/gi,"") || String(Date.now());
-  document.getElementById("f").src = "rehab.html?v=" + v;
+  var f = document.getElementById("f");
+  if (location.search.indexOf("gate") > -1) f.setAttribute("sandbox","allow-scripts");
+  f.src = "rehab.html?v=" + v;
 </script>
 </body></html>
