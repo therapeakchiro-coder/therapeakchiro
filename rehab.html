@@ -486,6 +486,9 @@ img,svg{max-width:100%}
   Fig.prototype.rect = function(key,x,y,w,h,fill,r){
     return this.add(key,"rect",{x:x,y:y,width:w,height:h,fill:fill,rx:r||0});
   };
+  Fig.prototype.ellipse = function(key,cx,cy,rx,ry,fill,op){
+    return this.add(key,"ellipse",{cx:cx,cy:cy,rx:rx,ry:ry,fill:fill,opacity:(op===undefined?1:op)});
+  };
   Fig.prototype.circle = function(key,cx,cy,r,fill,extra){
     var a = {cx:cx,cy:cy,r:r,fill:fill};
     if (extra) for (var k in extra) a[k] = extra[k];
@@ -1092,7 +1095,9 @@ img,svg{max-width:100%}
 
     var svg = el.querySelector("svg");
     var F = new Fig(svg);
-    var paint = ex.scene(F);
+    var paint;
+    try { paint = ex.scene(F); }
+    catch (err) { paint = function(){}; if (window.console) console.error("rehab figure:", ex.id, err); }
     var el2 = el.querySelector(".ex-visual svg");
     el2.setAttribute("viewBox","0 0 300 200");
 
